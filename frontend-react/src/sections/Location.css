@@ -1,0 +1,249 @@
+/* ===================================================================
+   LOCATION SECTION - Office Location with Map
+   Split layout with embedded map and contact details
+   =================================================================== */
+
+.location-section {
+    position: relative;
+    padding: var(--section-padding) 0;
+    background: var(--slate-900);
+    overflow: hidden;
+}
+
+.location-container {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+}
+
+@media (min-width: 768px) {
+    .location-container {
+        padding: 0 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .location-container {
+        padding: 0 3rem;
+    }
+}
+
+.location-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+@media (min-width: 1024px) {
+    .location-content {
+        grid-template-columns: 1.2fr 1fr;
+        gap: 5rem;
+    }
+}
+
+/* Map Wrapper */
+.location-map-wrapper {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    border-radius: 24px;
+    overflow: hidden;
+    background: var(--slate-800);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@media (min-width: 1024px) {
+    .location-map-wrapper {
+        aspect-ratio: 16 / 10;
+    }
+}
+
+.location-map {
+    position: absolute;
+    inset: 0;
+}
+
+.location-map iframe {
+    width: 100%;
+    height: 100%;
+    filter: grayscale(0.5) contrast(1.1);
+}
+
+/* Map Overlay - subtle gradient */
+.map-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(180deg, transparent 60%, rgba(15, 23, 42, 0.4) 100%);
+    pointer-events: none;
+}
+
+/* Map Marker */
+.map-marker {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -100%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.map-marker svg {
+    color: var(--orange-cta);
+    filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.3));
+}
+
+.marker-pulse {
+    width: 16px;
+    height: 16px;
+    background: var(--orange-cta);
+    border-radius: 50%;
+    margin-top: -8px;
+    animation: pulse 2s ease-out infinite;
+}
+
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+        opacity: 0.8;
+    }
+    100% {
+        transform: scale(3);
+        opacity: 0;
+    }
+}
+
+/* Info Side */
+.location-info {
+    padding: 1rem 0;
+}
+
+.location-label {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--cyan-glow);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 0.5rem 1.25rem;
+    background: rgba(34, 211, 238, 0.1);
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+}
+
+.location-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 4vw, 2.75rem);
+    font-weight: 700;
+    color: var(--slate-50);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.location-text {
+    font-family: var(--font-body);
+    font-size: 1.0625rem;
+    color: var(--slate-400);
+    line-height: 1.8;
+    margin-bottom: 2rem;
+}
+
+/* Location Details */
+.location-details {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.location-detail {
+    display: flex;
+    gap: 1rem;
+}
+
+.detail-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: rgba(34, 211, 238, 0.1);
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.detail-icon svg {
+    color: var(--cyan-glow);
+}
+
+.detail-content {
+    flex: 1;
+}
+
+.detail-title {
+    font-family: var(--font-display);
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--slate-300);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.25rem;
+}
+
+.detail-text {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--slate-400);
+    line-height: 1.6;
+}
+
+/* Button */
+.location-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--slate-950);
+    background: var(--gradient-glow);
+    border: none;
+    border-radius: 12px;
+    padding: 1rem 2rem;
+    cursor: pointer;
+    transition: box-shadow var(--duration-normal) var(--ease-out-expo);
+}
+
+.location-btn:hover {
+    box-shadow: 0 0 30px rgba(34, 211, 238, 0.4);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .location-section {
+        padding: 4rem 0;
+    }
+
+    .location-map-wrapper {
+        aspect-ratio: 1 / 1;
+    }
+
+    .location-info {
+        text-align: center;
+    }
+
+    .location-detail {
+        text-align: left;
+    }
+
+    .location-btn {
+        width: 100%;
+        justify-content: center;
+    }
+}

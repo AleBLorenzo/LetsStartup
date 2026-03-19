@@ -1,0 +1,385 @@
+/* ===================================================================
+   ADMIN CRUD PAGES - Shared Styles
+   Table, forms, modals for CRUD operations
+   =================================================================== */
+
+.admin-crud-page {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header */
+.crud-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.crud-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--slate-50);
+    margin-bottom: 0.25rem;
+}
+
+.crud-subtitle {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--slate-400);
+}
+
+/* Buttons */
+.btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: var(--gradient-glow);
+    border: none;
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--slate-950);
+    cursor: pointer;
+    transition: box-shadow var(--duration-normal) var(--ease-out-expo);
+}
+
+.btn-primary:hover {
+    box-shadow: 0 0 25px rgba(34, 211, 238, 0.4);
+}
+
+.btn-primary:disabled {
+    opacity: 0.7;
+    cursor: not-allowed;
+}
+
+.btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.75rem 1.5rem;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--slate-300);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out-expo);
+}
+
+.btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.1);
+    border-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Search */
+.crud-search {
+    position: relative;
+    margin-bottom: 1.5rem;
+    max-width: 400px;
+}
+
+.search-icon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--slate-500);
+}
+
+.search-input {
+    width: 100%;
+    padding: 0.875rem 1rem 0.875rem 3rem;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 12px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--slate-50);
+    transition: border-color var(--duration-fast) var(--ease-out-expo);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--cyan-glow);
+}
+
+.search-input::placeholder {
+    color: var(--slate-600);
+}
+
+/* Table */
+.crud-table-wrapper {
+    background: var(--gradient-card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.crud-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.crud-table th,
+.crud-table td {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    font-family: var(--font-body);
+}
+
+.crud-table th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--slate-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.crud-table td {
+    font-size: 0.95rem;
+    color: var(--slate-300);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.crud-table tr:last-child td {
+    border-bottom: none;
+}
+
+.crud-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.name-cell {
+    color: var(--slate-50);
+    font-weight: 500;
+}
+
+.loading-cell,
+.empty-cell {
+    text-align: center;
+    color: var(--slate-500);
+    padding: 3rem !important;
+}
+
+.loading-cell .spinner {
+    animation: spin 1s linear infinite;
+}
+
+/* Action Buttons */
+.actions-cell {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.action-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out-expo);
+}
+
+.action-btn.edit {
+    background: rgba(34, 211, 238, 0.1);
+    color: var(--cyan-glow);
+}
+
+.action-btn.edit:hover {
+    background: rgba(34, 211, 238, 0.2);
+}
+
+.action-btn.delete {
+    background: rgba(239, 68, 68, 0.1);
+    color: #ef4444;
+}
+
+.action-btn.delete:hover {
+    background: rgba(239, 68, 68, 0.2);
+}
+
+.action-btn.view {
+    background: rgba(168, 85, 247, 0.1);
+    color: var(--violet-accent);
+}
+
+.action-btn.view:hover {
+    background: rgba(168, 85, 247, 0.2);
+}
+
+/* Modal */
+.crud-modal-backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 1000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    background: rgba(2, 6, 23, 0.85);
+    backdrop-filter: blur(8px);
+}
+
+.crud-modal {
+    width: 100%;
+    max-width: 500px;
+    max-height: 90vh;
+    overflow-y: auto;
+    background: linear-gradient(180deg, rgba(30, 41, 59, 0.95) 0%, rgba(15, 23, 42, 0.98) 100%);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+.crud-modal .modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1.5rem 2rem;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.crud-modal .modal-header h2 {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--slate-50);
+}
+
+.modal-close {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.05);
+    border: none;
+    border-radius: 10px;
+    color: var(--slate-400);
+    cursor: pointer;
+    transition: all var(--duration-fast) var(--ease-out-expo);
+}
+
+.modal-close:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: var(--slate-50);
+}
+
+/* Form */
+.crud-form {
+    padding: 2rem;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.crud-form .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.crud-form label {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--slate-300);
+}
+
+.crud-form input,
+.crud-form select,
+.crud-form textarea {
+    padding: 0.875rem 1rem;
+    background: rgba(15, 23, 42, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 10px;
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--slate-50);
+    transition: border-color var(--duration-fast) var(--ease-out-expo);
+}
+
+.crud-form input:focus,
+.crud-form select:focus,
+.crud-form textarea:focus {
+    outline: none;
+    border-color: var(--cyan-glow);
+}
+
+.crud-form textarea {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 1rem;
+    margin-top: 1rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+/* Status Select Styling */
+.status-select {
+    padding: 0.5rem 1rem;
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 8px;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--slate-50);
+    cursor: pointer;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-crud-page {
+        padding: 1rem;
+    }
+
+    .crud-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .crud-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .crud-table {
+        min-width: 600px;
+    }
+
+    .crud-modal {
+        max-height: 85vh;
+    }
+
+    .crud-form {
+        padding: 1.5rem;
+    }
+}
+
+/* Spinner */
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.spinner {
+    animation: spin 1s linear infinite;
+}

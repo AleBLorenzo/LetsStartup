@@ -1,0 +1,215 @@
+/**
+ * Legal Pages Shared Styles
+ * Used for Legal Notice, Privacy Policy, and Cookies pages
+ * Module: FOL - RGPD Compliance
+ */
+
+.legal-page {
+  min-height: 100vh;
+  background: var(--slate-950);
+  padding-top: 100px;
+  padding-bottom: 80px;
+}
+
+.legal-container {
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* Header */
+.legal-header {
+  text-align: center;
+  margin-bottom: 48px;
+}
+
+.legal-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--slate-400);
+  text-decoration: none;
+  font-size: 0.875rem;
+  margin-bottom: 24px;
+  transition: color 0.2s ease;
+}
+
+.legal-back:hover {
+  color: var(--cyan-400);
+}
+
+.legal-icon {
+  width: 64px;
+  height: 64px;
+  margin: 0 auto 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 16px;
+  background: linear-gradient(135deg, var(--cyan-500) 0%, var(--violet-500) 100%);
+}
+
+.legal-icon svg {
+  color: white;
+}
+
+.legal-title {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 12px;
+}
+
+.legal-subtitle {
+  color: var(--slate-400);
+  font-size: 1rem;
+}
+
+/* Content */
+.legal-content {
+  background: var(--slate-900);
+  border: 1px solid var(--slate-800);
+  border-radius: 16px;
+  padding: 48px;
+}
+
+.legal-section {
+  margin-bottom: 40px;
+}
+
+.legal-section:last-child {
+  margin-bottom: 0;
+}
+
+.legal-section h2 {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--slate-800);
+}
+
+.legal-section h3 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: var(--cyan-400);
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+
+.legal-section p {
+  color: var(--slate-300);
+  line-height: 1.8;
+  margin-bottom: 16px;
+}
+
+.legal-section ul {
+  color: var(--slate-300);
+  line-height: 1.8;
+  margin-left: 24px;
+  margin-bottom: 16px;
+}
+
+.legal-section li {
+  margin-bottom: 8px;
+}
+
+.legal-section a {
+  color: var(--cyan-400);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.legal-section a:hover {
+  color: var(--cyan-300);
+  text-decoration: underline;
+}
+
+/* Info Box */
+.legal-info-box {
+  background: var(--slate-800);
+  border-radius: 12px;
+  padding: 24px;
+  margin: 24px 0;
+}
+
+.legal-info-box h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: var(--violet-400);
+  margin-bottom: 12px;
+}
+
+.legal-info-box p {
+  color: var(--slate-300);
+  margin-bottom: 0;
+}
+
+/* Table for Cookies */
+.legal-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 24px 0;
+}
+
+.legal-table th,
+.legal-table td {
+  padding: 12px 16px;
+  text-align: left;
+  border-bottom: 1px solid var(--slate-700);
+}
+
+.legal-table th {
+  background: var(--slate-800);
+  color: white;
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.legal-table td {
+  color: var(--slate-300);
+  font-size: 0.875rem;
+}
+
+.legal-table tr:hover td {
+  background: var(--slate-800);
+}
+
+/* Footer */
+.legal-footer {
+  text-align: center;
+  margin-top: 48px;
+  padding-top: 24px;
+  border-top: 1px solid var(--slate-800);
+}
+
+.legal-footer p {
+  color: var(--slate-500);
+  font-size: 0.875rem;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .legal-page {
+    padding-top: 80px;
+    padding-bottom: 60px;
+  }
+
+  .legal-title {
+    font-size: 2rem;
+  }
+
+  .legal-content {
+    padding: 32px 24px;
+  }
+
+  .legal-section h2 {
+    font-size: 1.25rem;
+  }
+
+  .legal-table {
+    display: block;
+    overflow-x: auto;
+  }
+}

@@ -1,0 +1,252 @@
+/* ===================================================================
+   SERVICES SECTION - Service Catalog Grid
+   Neo-corporate cards with gradient borders and hover effects
+   =================================================================== */
+
+.services-section {
+    position: relative;
+    padding: var(--section-padding) 0;
+    background: var(--slate-900);
+    overflow: hidden;
+}
+
+/* Background Elements */
+.services-bg-gradient {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 50% at 50% 0%, rgba(34, 211, 238, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.services-grid-pattern {
+    position: absolute;
+    inset: 0;
+    background-image: 
+        linear-gradient(rgba(34, 211, 238, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(34, 211, 238, 0.03) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse 80% 60% at 50% 50%, black 20%, transparent 70%);
+    pointer-events: none;
+}
+
+/* Container */
+.services-container {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    z-index: 1;
+}
+
+@media (min-width: 768px) {
+    .services-container {
+        padding: 0 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .services-container {
+        padding: 0 3rem;
+    }
+}
+
+/* Header */
+.services-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.services-label {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--cyan-glow);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 0.5rem 1.25rem;
+    background: rgba(34, 211, 238, 0.1);
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+}
+
+.services-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: var(--slate-50);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.services-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    color: var(--slate-400);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* Services Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+}
+
+@media (min-width: 640px) {
+    .services-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .services-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* Service Card */
+.service-card {
+    position: relative;
+    background: var(--gradient-card);
+    border-radius: 20px;
+    padding: 2rem;
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    overflow: hidden;
+    cursor: pointer;
+    transition: border-color var(--duration-normal) var(--ease-out-expo);
+}
+
+.service-card:hover {
+    border-color: rgba(34, 211, 238, 0.3);
+}
+
+/* Card Glow Effect */
+.service-card-glow {
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle at center, rgba(34, 211, 238, 0.1) 0%, transparent 50%);
+    opacity: 0;
+    transition: opacity var(--duration-normal) var(--ease-out-expo);
+    pointer-events: none;
+}
+
+.service-card:hover .service-card-glow {
+    opacity: 1;
+}
+
+/* Card Content */
+.service-card-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Icon Wrapper */
+.service-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%);
+    border: 1px solid rgba(34, 211, 238, 0.2);
+    border-radius: 16px;
+    margin-bottom: 1.5rem;
+    transition: transform var(--duration-normal) var(--ease-spring),
+                background var(--duration-normal) var(--ease-out-expo);
+}
+
+.service-card:hover .service-icon-wrapper {
+    transform: scale(1.1) rotate(-5deg);
+    background: linear-gradient(135deg, rgba(34, 211, 238, 0.25) 0%, rgba(168, 85, 247, 0.25) 100%);
+}
+
+.service-icon {
+    color: var(--cyan-glow);
+}
+
+/* Card Title */
+.service-card-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--slate-50);
+    margin-bottom: 0.75rem;
+}
+
+/* Card Text */
+.service-card-text {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--slate-400);
+    line-height: 1.7;
+    margin-bottom: 1.5rem;
+}
+
+/* Learn More Button */
+.service-learn-more {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--cyan-glow);
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+    transition: gap var(--duration-fast) var(--ease-out-expo);
+}
+
+.service-learn-more:hover {
+    gap: 0.75rem;
+}
+
+.service-learn-more svg {
+    transition: transform var(--duration-fast) var(--ease-out-expo);
+}
+
+.service-learn-more:hover svg {
+    transform: translateX(4px);
+}
+
+/* Card Number Badge */
+.service-card-number {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.1);
+    letter-spacing: 0.1em;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .services-section {
+        padding: 4rem 0;
+    }
+
+    .services-header {
+        margin-bottom: 3rem;
+    }
+
+    .services-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+    }
+
+    .service-card {
+        padding: 1.5rem;
+    }
+}

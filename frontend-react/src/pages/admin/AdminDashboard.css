@@ -1,0 +1,313 @@
+/* ===================================================================
+   ADMIN DASHBOARD - Main Panel Styles
+   Stats cards, tables, and quick actions
+   =================================================================== */
+
+.admin-dashboard {
+    padding: 2rem;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* Header */
+.dashboard-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-bottom: 2rem;
+}
+
+.dashboard-title {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--slate-50);
+    margin-bottom: 0.25rem;
+}
+
+.dashboard-subtitle {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--slate-400);
+}
+
+.dashboard-date {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--slate-500);
+    text-transform: capitalize;
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+    margin-bottom: 2.5rem;
+}
+
+.stat-card {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    background: var(--gradient-card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    text-decoration: none;
+    transition: border-color var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-cyan:hover { border-color: rgba(34, 211, 238, 0.4); }
+.stat-violet:hover { border-color: rgba(168, 85, 247, 0.4); }
+.stat-green:hover { border-color: rgba(16, 185, 129, 0.4); }
+.stat-orange:hover { border-color: rgba(249, 115, 22, 0.4); }
+
+.stat-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    flex-shrink: 0;
+}
+
+.stat-cyan .stat-icon-wrapper {
+    background: rgba(34, 211, 238, 0.15);
+    color: var(--cyan-glow);
+}
+
+.stat-violet .stat-icon-wrapper {
+    background: rgba(168, 85, 247, 0.15);
+    color: var(--violet-accent);
+}
+
+.stat-green .stat-icon-wrapper {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--green-eco);
+}
+
+.stat-orange .stat-icon-wrapper {
+    background: rgba(249, 115, 22, 0.15);
+    color: var(--orange-cta);
+}
+
+.stat-content {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--slate-50);
+    line-height: 1;
+}
+
+.stat-label {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--slate-400);
+    margin-top: 0.25rem;
+}
+
+.stat-trend {
+    color: var(--green-eco);
+    opacity: 0.6;
+}
+
+/* Section Styles */
+.recent-section,
+.actions-section {
+    margin-bottom: 2.5rem;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+}
+
+.section-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--slate-50);
+}
+
+.section-link {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--cyan-glow);
+    text-decoration: none;
+    transition: gap var(--duration-fast) var(--ease-out-expo);
+}
+
+.section-link:hover {
+    gap: 0.75rem;
+}
+
+/* Table */
+.requests-table-wrapper {
+    background: var(--gradient-card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.requests-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.requests-table th,
+.requests-table td {
+    padding: 1rem 1.25rem;
+    text-align: left;
+    font-family: var(--font-body);
+}
+
+.requests-table th {
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: var(--slate-500);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    background: rgba(255, 255, 255, 0.02);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.requests-table td {
+    font-size: 0.95rem;
+    color: var(--slate-300);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+.requests-table tr:last-child td {
+    border-bottom: none;
+}
+
+.requests-table tr:hover td {
+    background: rgba(255, 255, 255, 0.02);
+}
+
+.client-cell {
+    color: var(--slate-50);
+    font-weight: 500;
+}
+
+.date-cell {
+    color: var(--slate-500);
+    font-size: 0.875rem;
+}
+
+.loading-cell,
+.empty-cell {
+    text-align: center;
+    color: var(--slate-500);
+    padding: 2rem !important;
+}
+
+/* Status Badges */
+.status-badge {
+    display: inline-block;
+    padding: 0.25rem 0.75rem;
+    border-radius: 100px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.status-pending {
+    background: rgba(249, 115, 22, 0.15);
+    color: var(--orange-cta);
+}
+
+.status-progress {
+    background: rgba(34, 211, 238, 0.15);
+    color: var(--cyan-glow);
+}
+
+.status-completed {
+    background: rgba(16, 185, 129, 0.15);
+    color: var(--green-eco);
+}
+
+.status-cancelled {
+    background: rgba(239, 68, 68, 0.15);
+    color: #ef4444;
+}
+
+/* Quick Actions */
+.actions-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.action-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 1.25rem 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 12px;
+    text-decoration: none;
+    color: var(--slate-300);
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    transition: all var(--duration-normal) var(--ease-out-expo);
+}
+
+.action-card:hover {
+    background: rgba(34, 211, 238, 0.08);
+    border-color: rgba(34, 211, 238, 0.3);
+    color: var(--cyan-glow);
+}
+
+.action-card svg {
+    opacity: 0.7;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .admin-dashboard {
+        padding: 1rem;
+    }
+
+    .dashboard-header {
+        flex-direction: column;
+    }
+
+    .dashboard-title {
+        font-size: 1.5rem;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .requests-table-wrapper {
+        overflow-x: auto;
+    }
+
+    .requests-table {
+        min-width: 500px;
+    }
+}

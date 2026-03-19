@@ -1,0 +1,63 @@
+/* ===================================================================
+   DIGITALL - CSS Variables (Design Tokens)
+   Neo-corporate aesthetic with organic tech elements
+   =================================================================== */
+
+:root {
+    /* Colors - Neo Corporate Palette */
+    --slate-950: #020617;
+    --slate-900: #0f172a;
+    --slate-800: #1e293b;
+    --slate-700: #334155;
+    --slate-600: #475569;
+    --slate-500: #64748b;
+    --slate-400: #94a3b8;
+    --slate-300: #cbd5e1;
+    --slate-200: #e2e8f0;
+    --slate-100: #f1f5f9;
+    --slate-50: #f8fafc;
+    
+    /* Accent Colors */
+    --cyan-glow: #22d3ee;
+    --cyan-deep: #0891b2;
+    --orange-cta: #f97316;
+    --orange-hover: #ea580c;
+    --violet-accent: #a855f7;
+    
+    /* Sustainability Colors (New) */
+    --green-eco: #10b981;
+    --green-eco-light: #34d399;
+    --green-eco-dark: #059669;
+    
+    /* Gradients */
+    --gradient-hero: linear-gradient(135deg, var(--slate-950) 0%, var(--slate-800) 50%, var(--slate-900) 100%);
+    --gradient-glow: linear-gradient(135deg, var(--cyan-glow) 0%, var(--violet-accent) 100%);
+    --gradient-card: linear-gradient(180deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%);
+    --gradient-eco: linear-gradient(135deg, var(--green-eco) 0%, var(--cyan-glow) 100%);
+    --gradient-mesh: radial-gradient(at 40% 20%, hsla(209, 100%, 47%, 0.15) 0px, transparent 50%),
+                     radial-gradient(at 80% 0%, hsla(280, 100%, 70%, 0.1) 0px, transparent 50%),
+                     radial-gradient(at 0% 50%, hsla(355, 100%, 50%, 0.08) 0px, transparent 50%);
+    
+    /* Typography */
+    --font-display: 'Syne', sans-serif;
+    --font-body: 'DM Sans', sans-serif;
+    
+    /* Spacing */
+    --section-padding: clamp(4rem, 10vw, 8rem);
+    --container-width: min(90%, 1400px);
+    
+    /* Transitions */
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    --duration-fast: 200ms;
+    --duration-normal: 400ms;
+    --duration-slow: 800ms;
+    
+    /* Effects */
+    --blur-sm: 8px;
+    --blur-md: 16px;
+    --blur-lg: 32px;
+    --shadow-glow: 0 0 40px rgba(34, 211, 238, 0.3);
+    --shadow-card: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    --shadow-eco: 0 0 40px rgba(16, 185, 129, 0.3);
+}

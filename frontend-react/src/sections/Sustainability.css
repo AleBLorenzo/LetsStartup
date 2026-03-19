@@ -1,0 +1,455 @@
+/* ===================================================================
+   SUSTAINABILITY SECTION - Green Digital Commitment
+   Eco-themed styling with green gradients and leaf motifs
+   =================================================================== */
+
+.sustainability-section {
+    position: relative;
+    padding: var(--section-padding) 0;
+    background: linear-gradient(180deg, var(--slate-900) 0%, var(--slate-950) 100%);
+    overflow: hidden;
+}
+
+/* Background Elements */
+.sustainability-bg {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+}
+
+.eco-particles {
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+                      radial-gradient(circle at 80% 20%, rgba(34, 211, 238, 0.06) 0%, transparent 40%);
+}
+
+.eco-gradient-orb {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.4;
+    animation: float 20s ease-in-out infinite;
+}
+
+.eco-orb-1 {
+    width: min(400px, 60vw);
+    height: min(400px, 60vw);
+    background: radial-gradient(circle, var(--green-eco) 0%, transparent 70%);
+    top: 10%;
+    left: 0;
+    transform: translateX(-50%);
+}
+
+.eco-orb-2 {
+    width: min(300px, 50vw);
+    height: min(300px, 50vw);
+    background: radial-gradient(circle, var(--cyan-glow) 0%, transparent 70%);
+    bottom: 20%;
+    right: 0;
+    transform: translateX(50%);
+    animation-delay: -10s;
+}
+
+@keyframes float {
+    0%, 100% { transform: translate(0, 0) scale(1); }
+    33% { transform: translate(30px, -30px) scale(1.1); }
+    66% { transform: translate(-20px, 20px) scale(0.9); }
+}
+
+/* Container */
+.sustainability-container {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    z-index: 1;
+}
+
+@media (min-width: 768px) {
+    .sustainability-container {
+        padding: 0 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .sustainability-container {
+        padding: 0 3rem;
+    }
+}
+
+/* Header */
+.sustainability-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.sustainability-label-wrapper {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 1.25rem;
+    background: rgba(16, 185, 129, 0.1);
+    border: 1px solid rgba(16, 185, 129, 0.3);
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+}
+
+.sustainability-label-icon {
+    color: var(--green-eco);
+}
+
+.sustainability-label {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--green-eco);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+}
+
+.sustainability-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3.5rem);
+    font-weight: 700;
+    color: var(--slate-50);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+    background: linear-gradient(135deg, var(--slate-50) 0%, var(--green-eco-light) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.sustainability-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    color: var(--slate-400);
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* Sustainability Cards */
+.sustainability-cards {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    margin-bottom: 4rem;
+}
+
+@media (min-width: 640px) {
+    .sustainability-cards {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (min-width: 1024px) {
+    .sustainability-cards {
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2rem;
+        margin-bottom: 5rem;
+    }
+}
+
+/* Card Base */
+.sustainability-card {
+    position: relative;
+    border-radius: 24px;
+    padding: 2.5rem;
+    overflow: hidden;
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.08) 0%, rgba(15, 23, 42, 0.95) 100%);
+    transition: border-color var(--duration-normal) var(--ease-out-expo),
+                transform var(--duration-normal) var(--ease-out-expo);
+}
+
+.sustainability-card:hover {
+    border-color: rgba(16, 185, 129, 0.5);
+}
+
+/* Card Background Gradient */
+.sustainability-card-bg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 150px;
+    background: linear-gradient(180deg, rgba(16, 185, 129, 0.15) 0%, transparent 100%);
+    pointer-events: none;
+}
+
+/* Card Content */
+.sustainability-card-content {
+    position: relative;
+    z-index: 1;
+}
+
+/* Icon Wrapper */
+.sustainability-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 72px;
+    height: 72px;
+    background: var(--gradient-eco);
+    border-radius: 20px;
+    margin-bottom: 1.5rem;
+    box-shadow: var(--shadow-eco);
+    transition: transform var(--duration-normal) var(--ease-spring);
+}
+
+.sustainability-card:hover .sustainability-icon-wrapper {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.sustainability-icon {
+    color: white;
+}
+
+/* Card Title */
+.sustainability-card-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--slate-50);
+    margin-bottom: 1rem;
+}
+
+/* Card Text */
+.sustainability-card-text {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--slate-400);
+    line-height: 1.7;
+    margin-bottom: 2rem;
+}
+
+/* Card Stat */
+.sustainability-card-stat {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.stat-value {
+    font-family: var(--font-display);
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--green-eco);
+    line-height: 1;
+}
+
+.stat-label {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--slate-500);
+}
+
+/* Leaf Decoration */
+.card-leaf-decoration {
+    position: absolute;
+    bottom: -30px;
+    right: -30px;
+    opacity: 0.05;
+    transform: rotate(-30deg);
+    pointer-events: none;
+}
+
+.card-leaf-decoration svg {
+    color: var(--green-eco);
+}
+
+/* Impact Section */
+.impact-section {
+    background: rgba(16, 185, 129, 0.05);
+    border: 1px solid rgba(16, 185, 129, 0.2);
+    border-radius: 32px;
+    padding: 3rem;
+    margin-bottom: 4rem;
+}
+
+.impact-content {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+@media (min-width: 768px) {
+    .impact-content {
+        grid-template-columns: 1fr 1.5fr;
+    }
+}
+
+.impact-text {
+    text-align: center;
+}
+
+@media (min-width: 768px) {
+    .impact-text {
+        text-align: left;
+    }
+}
+
+.impact-icon {
+    color: var(--green-eco);
+    margin-bottom: 1rem;
+}
+
+.impact-title {
+    font-family: var(--font-display);
+    font-size: 1.75rem;
+    font-weight: 600;
+    color: var(--slate-50);
+    margin-bottom: 1rem;
+}
+
+.impact-description {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--slate-400);
+    line-height: 1.7;
+}
+
+/* Impact Stats */
+.impact-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 2rem;
+}
+
+@media (max-width: 640px) {
+    .impact-stats {
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+    }
+}
+
+.impact-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 1.5rem;
+    background: rgba(15, 23, 42, 0.6);
+    border-radius: 16px;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.impact-stat-icon {
+    color: var(--green-eco);
+    margin-bottom: 0.5rem;
+}
+
+.impact-stat-value {
+    font-family: var(--font-display);
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--green-eco-light);
+    line-height: 1.2;
+}
+
+.impact-stat-label {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--slate-500);
+    margin-top: 0.25rem;
+}
+
+/* SDG Section */
+.sdg-section {
+    text-align: center;
+}
+
+.sdg-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--slate-300);
+    margin-bottom: 0.5rem;
+}
+
+.sdg-text {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--slate-500);
+    margin-bottom: 2rem;
+}
+
+.sdg-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.sdg-badge {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 1rem 1.5rem;
+    background: rgba(255, 255, 255, 0.03);
+    border: 1px solid var(--sdg-color, rgba(255, 255, 255, 0.1));
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background var(--duration-fast) var(--ease-out-expo),
+                border-color var(--duration-fast) var(--ease-out-expo);
+}
+
+.sdg-badge:hover {
+    background: rgba(255, 255, 255, 0.06);
+}
+
+.sdg-number {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    color: var(--sdg-color, var(--slate-400));
+    text-transform: uppercase;
+    letter-spacing: 0.1em;
+}
+
+.sdg-name {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--slate-300);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .sustainability-section {
+        padding: 4rem 0;
+    }
+
+    .sustainability-header {
+        margin-bottom: 3rem;
+    }
+
+    .sustainability-cards {
+        gap: 1.5rem;
+        margin-bottom: 3rem;
+    }
+
+    .sustainability-card {
+        padding: 2rem;
+    }
+
+    .impact-section {
+        padding: 2rem;
+    }
+
+    .sdg-badges {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .sdg-badge {
+        width: 100%;
+        max-width: 300px;
+    }
+}

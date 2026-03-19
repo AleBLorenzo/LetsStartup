@@ -1,0 +1,262 @@
+/* ===================================================================
+   TEAM SECTION - Join Our Team / Careers
+   Job positions and benefits grid
+   =================================================================== */
+
+.team-section {
+    position: relative;
+    padding: var(--section-padding) 0;
+    background: var(--slate-950);
+    overflow: hidden;
+}
+
+.team-bg-gradient {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 60% 40% at 50% 100%, rgba(168, 85, 247, 0.08) 0%, transparent 60%);
+    pointer-events: none;
+}
+
+.team-container {
+    position: relative;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 1.5rem;
+    z-index: 1;
+}
+
+@media (min-width: 768px) {
+    .team-container {
+        padding: 0 2rem;
+    }
+}
+
+@media (min-width: 1024px) {
+    .team-container {
+        padding: 0 3rem;
+    }
+}
+
+/* Header */
+.team-header {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.team-label {
+    display: inline-block;
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: var(--violet-accent);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    padding: 0.5rem 1.25rem;
+    background: rgba(168, 85, 247, 0.1);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 100px;
+    margin-bottom: 1.5rem;
+}
+
+.team-title {
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 5vw, 3rem);
+    font-weight: 700;
+    color: var(--slate-50);
+    line-height: 1.2;
+    margin-bottom: 1rem;
+}
+
+.team-subtitle {
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    color: var(--slate-400);
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.7;
+}
+
+/* Positions Grid */
+.positions-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+    margin-bottom: 3rem;
+}
+
+@media (min-width: 640px) {
+    .positions-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 1.5rem;
+        margin-bottom: 4rem;
+    }
+}
+
+.position-card {
+    background: var(--gradient-card);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 20px;
+    padding: 2rem;
+    transition: border-color var(--duration-normal) var(--ease-out-expo);
+}
+
+.position-card:hover {
+    border-color: rgba(168, 85, 247, 0.3);
+}
+
+.position-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.2) 0%, rgba(34, 211, 238, 0.2) 100%);
+    border: 1px solid rgba(168, 85, 247, 0.3);
+    border-radius: 14px;
+    margin-bottom: 1.5rem;
+}
+
+.position-icon {
+    color: var(--violet-accent);
+}
+
+.position-title {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 600;
+    color: var(--slate-50);
+    margin-bottom: 0.75rem;
+}
+
+.position-desc {
+    font-family: var(--font-body);
+    font-size: 0.95rem;
+    color: var(--slate-400);
+    line-height: 1.6;
+}
+
+/* Benefits Section */
+.benefits-section {
+    background: rgba(255, 255, 255, 0.02);
+    border: 1px solid rgba(255, 255, 255, 0.06);
+    border-radius: 24px;
+    padding: 3rem;
+    margin-bottom: 3rem;
+}
+
+.benefits-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: var(--slate-50);
+    text-align: center;
+    margin-bottom: 2.5rem;
+}
+
+.benefits-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+}
+
+@media (min-width: 640px) {
+    .benefits-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 2rem;
+    }
+}
+
+.benefit-item {
+    display: flex;
+    gap: 1rem;
+}
+
+.benefit-icon-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: rgba(34, 211, 238, 0.1);
+    border-radius: 12px;
+    flex-shrink: 0;
+}
+
+.benefit-icon {
+    color: var(--cyan-glow);
+}
+
+.benefit-content {
+    flex: 1;
+}
+
+.benefit-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--slate-200);
+    margin-bottom: 0.25rem;
+}
+
+.benefit-text {
+    font-family: var(--font-body);
+    font-size: 0.875rem;
+    color: var(--slate-500);
+    line-height: 1.5;
+}
+
+/* CTA */
+.team-cta {
+    text-align: center;
+    padding: 2rem;
+    background: linear-gradient(135deg, rgba(168, 85, 247, 0.08) 0%, rgba(34, 211, 238, 0.08) 100%);
+    border: 1px solid rgba(168, 85, 247, 0.2);
+    border-radius: 16px;
+}
+
+.team-cta-text {
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--slate-400);
+    margin-bottom: 1rem;
+}
+
+.team-cta-email {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-family: var(--font-body);
+    font-size: 1.125rem;
+    font-weight: 600;
+    color: var(--cyan-glow);
+    text-decoration: none;
+    transition: color var(--duration-fast) var(--ease-out-expo);
+}
+
+.team-cta-email:hover {
+    color: var(--violet-accent);
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .team-section {
+        padding: 4rem 0;
+    }
+
+    .team-header {
+        margin-bottom: 3rem;
+    }
+
+    .positions-grid {
+        margin-bottom: 3rem;
+    }
+
+    .benefits-section {
+        padding: 2rem;
+    }
+
+    .benefits-grid {
+        gap: 1.5rem;
+    }
+}
