@@ -1,0 +1,131 @@
+/* === CSS Custom Properties === */
+:root {
+  /* Colors - Neo Corporate Palette */
+  --slate-950: #020617;
+  --slate-900: #0f172a;
+  --slate-800: #1e293b;
+  --slate-700: #334155;
+  --slate-400: #94a3b8;
+  --slate-200: #e2e8f0;
+  --slate-100: #f1f5f9;
+  --slate-50: #f8fafc;
+  
+  /* Accent Colors */
+  --cyan-glow: #22d3ee;
+  --cyan-deep: #0891b2;
+  --orange-cta: #f97316;
+  --orange-hover: #ea580c;
+  --violet-accent: #a855f7;
+  
+  /* Gradients */
+  --gradient-hero: linear-gradient(135deg, var(--slate-950) 0%, var(--slate-800) 50%, var(--slate-900) 100%);
+  --gradient-glow: linear-gradient(135deg, var(--cyan-glow) 0%, var(--violet-accent) 100%);
+  --gradient-card: linear-gradient(180deg, rgba(30, 41, 59, 0.8) 0%, rgba(15, 23, 42, 0.95) 100%);
+  --gradient-mesh: radial-gradient(at 40% 20%, hsla(209, 100%, 47%, 0.15) 0px, transparent 50%),
+                   radial-gradient(at 80% 0%, hsla(280, 100%, 70%, 0.1) 0px, transparent 50%),
+                   radial-gradient(at 0% 50%, hsla(355, 100%, 50%, 0.08) 0px, transparent 50%);
+  
+  /* Typography */
+  --font-display: 'Syne', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+  
+  /* Spacing */
+  --section-padding: clamp(4rem, 10vw, 8rem);
+  --container-width: min(90%, 1400px);
+  
+  /* Transitions */
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 200ms;
+  --duration-normal: 400ms;
+  --duration-slow: 800ms;
+  
+  /* Effects */
+  --blur-sm: 8px;
+  --blur-md: 16px;
+  --blur-lg: 32px;
+  --shadow-glow: 0 0 40px rgba(34, 211, 238, 0.3);
+  --shadow-card: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+}
+
+/* === Reset & Base === */
+*, *::before, *::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: var(--cyan-deep) var(--slate-900);
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--slate-900);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--cyan-deep);
+  border-radius: 4px;
+}
+
+::selection {
+  background: var(--cyan-glow);
+  color: var(--slate-950);
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--slate-950);
+  color: var(--slate-200);
+  line-height: 1.7;
+  overflow-x: hidden;
+  cursor: none;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+/* === Typography === */
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 8vw, 6rem);
+}
+
+h2 {
+  font-size: clamp(2rem, 5vw, 3.5rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 2vw, 1.5rem);
+}
+
+p {
+  font-size: clamp(1rem, 1.2vw, 1.125rem);
+  color: var(--slate-400);
+  max-width: 65ch;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* === Container === */
+.container {
+  width: var(--container-width);
+  margin: 0 auto;
+  padding: 0 clamp(1rem, 5vw, 3rem);
+}

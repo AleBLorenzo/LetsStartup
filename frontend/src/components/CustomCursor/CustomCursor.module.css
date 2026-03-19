@@ -1,0 +1,58 @@
+.cursor {
+  position: fixed;
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--cyan-glow);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 100000;
+  transform: translate(-50%, -50%);
+  transition: 
+    width 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    height 0.2s cubic-bezier(0.34, 1.56, 0.64, 1),
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+  opacity: 1;
+  top: 50%;
+  left: 50%;
+  will-change: left, top;
+  box-shadow: 0 0 10px var(--cyan-glow), 0 0 20px rgba(34, 211, 238, 0.3);
+}
+
+.cursor.hover {
+  width: 48px;
+  height: 48px;
+  border-color: var(--orange-cta);
+  background: rgba(249, 115, 22, 0.15);
+}
+
+.cursorDot {
+  position: fixed;
+  width: 8px;
+  height: 8px;
+  background: var(--cyan-glow);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 100001;
+  transform: translate(-50%, -50%);
+  opacity: 1;
+  top: 50%;
+  left: 50%;
+  will-change: left, top;
+  box-shadow: 0 0 8px var(--cyan-glow), 0 0 16px var(--cyan-glow);
+}
+
+/* Ensure cursor is always on top */
+@media (hover: hover) and (pointer: fine) {
+  * {
+    cursor: none !important;
+  }
+}
+
+/* Hide on touch devices */
+@media (hover: none) and (pointer: coarse) {
+  .cursor,
+  .cursorDot {
+    display: none !important;
+  }
+}

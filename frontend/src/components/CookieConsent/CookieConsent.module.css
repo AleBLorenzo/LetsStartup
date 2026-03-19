@@ -1,0 +1,147 @@
+.banner {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  max-width: 900px;
+  margin: 0 auto;
+  background: var(--slate-800);
+  border-radius: 1rem;
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+  z-index: 1500;
+  animation: slideUp 0.4s ease;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.content {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 1.25rem 1.5rem;
+}
+
+.icon {
+  flex-shrink: 0;
+  width: 48px;
+  height: 48px;
+  background: rgba(34, 211, 238, 0.1);
+  border-radius: 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--cyan-glow);
+}
+
+.icon svg {
+  width: 24px;
+  height: 24px;
+}
+
+.text {
+  flex: 1;
+  min-width: 0;
+}
+
+.text h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: white;
+  margin-bottom: 0.25rem;
+}
+
+.text p {
+  font-size: 0.875rem;
+  color: var(--slate-400);
+  line-height: 1.4;
+}
+
+.actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+.infoBtn,
+.rejectBtn,
+.acceptBtn {
+  padding: 0.625rem 1rem;
+  border-radius: 0.5rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s;
+  border: none;
+}
+
+.infoBtn {
+  background: transparent;
+  color: var(--slate-400);
+  text-decoration: underline;
+}
+
+.infoBtn:hover {
+  color: white;
+}
+
+.rejectBtn {
+  background: rgba(148, 163, 184, 0.1);
+  color: var(--slate-300);
+}
+
+.rejectBtn:hover {
+  background: rgba(148, 163, 184, 0.2);
+  color: white;
+}
+
+.acceptBtn {
+  background: linear-gradient(135deg, var(--cyan-glow) 0%, var(--violet-accent) 100%);
+  color: var(--slate-900);
+}
+
+.acceptBtn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(34, 211, 238, 0.3);
+}
+
+@media (max-width: 768px) {
+  .banner {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+  }
+  
+  .content {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+  
+  .icon {
+    width: 40px;
+    height: 40px;
+  }
+  
+  .actions {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+  
+  .infoBtn,
+  .rejectBtn,
+  .acceptBtn {
+    flex: 1;
+    min-width: calc(50% - 0.375rem);
+    text-align: center;
+  }
+}
