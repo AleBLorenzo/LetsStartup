@@ -1,149 +1,1555 @@
 <!DOCTYPE html>
-<html lang="en">
-
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>DigitAll | Comprehensive Digital Solutions</title>
+    <meta name="description" content="DigitAll - Comprehensive digital solutions for SMEs. Digital transformation, web development, and visual identity services.">
+    <title>DigitAll | Digital Pulse</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="css/style.css">
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%2322d3ee'/%3E%3Cstop offset='100%25' stop-color='%23a855f7'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='16' cy='16' r='14' fill='none' stroke='url(%23g)' stroke-width='2'/%3E%3Cpath d='M10 16 L16 10 L22 16 L16 22 Z' fill='url(%23g)'/%3E%3C/svg%3E">
 </head>
-
 <body>
-    <header>
+    <!-- Noise Texture Overlay -->
+    <div class="noise-overlay" aria-hidden="true"></div>
+    
+    <!-- Custom Cursor -->
+    <div class="cursor" aria-hidden="true"></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+
+    <!-- Header / Navigation -->
+    <header id="header">
         <nav>
-            <div class="logo-container">
-                <img src="images/logo.png" alt="DigitAll Logo" class="nav-logo">
-            </div>
-            <ul>
-                <li class="nav-lang-container">
-                    <div class="language-selector">
-                        <button class="lang-dropdown-btn" onclick="toggleLanguageMenu()">
-                            <span id="current-flag">🇬🇧</span>
-                            <span class="arrow">▼</span>
-                        </button>
-                        <div id="language-menu" class="language-menu">
-                            <button onclick="changeLanguage('es')" class="lang-option">
-                                <span class="flag">🇪🇸</span>
-                                <span>Español</span>
-                            </button>
-                            <button onclick="changeLanguage('en')" class="lang-option">
-                                <span class="flag">🇬🇧</span>
-                                <span>English</span>
-                            </button>
-                            <button onclick="changeLanguage('pl')" class="lang-option">
-                                <span class="flag">🇵🇱</span>
-                                <span>Polski</span>
-                            </button>
-                            <button onclick="changeLanguage('el')" class="lang-option">
-                                <span class="flag">🇬🇷</span>
-                                <span>Ελληνικά</span>
-                            </button>
-                        </div>
-                    </div>
-                </li>
-                <li><a href="#hero" data-i18n="home">Home</a></li>
-                <li><a href="#nosotros" data-i18n="about">About Us</a></li>
-                <li><a href="#servicios" data-i18n="services">Services</a></li>
-                <li><a href="#contacto" data-i18n="contact">Contact</a></li>
+            <a href="#hero" class="nav-logo" data-cursor="link">
+                <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="20" cy="20" r="18" stroke="url(#logo-gradient)" stroke-width="2"/>
+                    <path d="M12 20L20 12L28 20L20 28Z" fill="url(#logo-gradient)"/>
+                    <defs>
+                        <linearGradient id="logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#22d3ee"/>
+                            <stop offset="100%" stop-color="#a855f7"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+                <span>DigitAll</span>
+            </a>
+            
+            <ul class="nav-links">
+                <li><a href="#hero" data-i18n="home">Inicio</a></li>
+                <li><a href="#nosotros" data-i18n="about">Nosotros</a></li>
+                <li><a href="#presentacion" data-i18n="presentation">Presentación</a></li>
+                <li><a href="#servicios" data-i18n="services">Servicios</a></li>
+                <li><a href="#equipo" data-i18n="team">Equipo</a></li>
+                <li><a href="#contacto" data-i18n="contact">Contacto</a></li>
             </ul>
+            
+            <div class="nav-right">
+                <div class="language-selector" id="language-selector">
+                    <button class="lang-dropdown-btn" onclick="toggleLanguageMenu()" aria-expanded="false" aria-haspopup="true">
+                        <span class="flag" id="current-flag">🇪🇸</span>
+                        <span class="arrow">▼</span>
+                    </button>
+                    <div class="language-menu" role="menu">
+                        <button onclick="changeLanguage('es')" class="lang-option active" role="menuitem" data-lang="es">
+                            <span class="flag">🇪🇸</span>
+                            <span>Español</span>
+                        </button>
+                        <button onclick="changeLanguage('en')" class="lang-option" role="menuitem" data-lang="en">
+                            <span class="flag">🇬🇧</span>
+                            <span>English</span>
+                        </button>
+                        <button onclick="changeLanguage('pl')" class="lang-option" role="menuitem" data-lang="pl">
+                            <span class="flag">🇵🇱</span>
+                            <span>Polski</span>
+                        </button>
+                        <button onclick="changeLanguage('el')" class="lang-option" role="menuitem" data-lang="el">
+                            <span class="flag">🇬🇷</span>
+                            <span>Ελληνικά</span>
+                        </button>
+                    </div>
+                </div>
+                
+                <button class="mobile-menu-btn" aria-label="Toggle menu" id="mobileMenuBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
         </nav>
     </header>
 
-    <section id="hero">
-        <div class="hero-content">
-            <h1 data-i18n="heroTitle">Shaping tomorrow, <span class="highlight">today.</span></h1>
-            <p data-i18n="heroSubtitle">At DigitAll we transform startups with high-impact digital solutions.</p>
-            <a href="#servicios" class="btn" data-i18n="heroBtn">Discover what we do</a>
-            <p></p>
-            <a href="https://forms.gle/wRYAVqVNptJxTFdr5" class="btn" data-i18n="heroBtnf">Form</a>
-        </div>
-    </section>
-
-    <section id="nosotros">
-        <h2 data-i18n="aboutTitle">Who We Are</h2>
-        <p data-i18n="aboutText">We are a creative and digital agency based in the Canary Islands, specialized in taking startups to the next level. We believe in accessible technology, functional design, and continuous growth.</p>
-    </section>
-
-    <section id="servicios">
-        <h2 data-i18n="servicesTitle">Our Offer</h2>
-        <div class="services-grid">
-            <div class="service-card">
-                <h3 data-i18n="service1Title">Digital Transformation</h3>
-                <p data-i18n="service1Text">We digitalize your processes to make your startup more efficient and competitive.</p>
+    <!-- Mobile Menu Overlay -->
+    <div class="mobile-menu-overlay" id="mobileMenuOverlay">
+        <nav>
+            <ul class="mobile-menu-nav">
+                <li><a href="#hero" class="mobile-nav-link" data-i18n="home">Inicio</a></li>
+                <li><a href="#nosotros" class="mobile-nav-link" data-i18n="about">Nosotros</a></li>
+                <li><a href="#presentacion" class="mobile-nav-link" data-i18n="presentation">Presentación</a></li>
+                <li><a href="#servicios" class="mobile-nav-link" data-i18n="services">Servicios</a></li>
+                <li><a href="#equipo" class="mobile-nav-link" data-i18n="team">Equipo</a></li>
+                <li><a href="#contacto" class="mobile-nav-link" data-i18n="contact">Contacto</a></li>
+            </ul>
+            <div class="mobile-menu-footer">
+                <div class="language-menu" role="menu">
+                    <button onclick="changeLanguage('es')" class="lang-option" role="menuitem" data-lang="es">
+                        <span class="flag">🇪🇸</span>
+                        <span>Español</span>
+                    </button>
+                    <button onclick="changeLanguage('en')" class="lang-option" role="menuitem" data-lang="en">
+                        <span class="flag">🇬🇧</span>
+                        <span>English</span>
+                    </button>
+                    <button onclick="changeLanguage('pl')" class="lang-option" role="menuitem" data-lang="pl">
+                        <span class="flag">🇵🇱</span>
+                        <span>Polski</span>
+                    </button>
+                    <button onclick="changeLanguage('el')" class="lang-option" role="menuitem" data-lang="el">
+                        <span class="flag">🇬🇷</span>
+                        <span>Ελληνικά</span>
+                    </button>
+                </div>
             </div>
-            <div class="service-card">
-                <h3 data-i18n="service2Title">Web & App Development</h3>
-                <p data-i18n="service2Text">We create robust and scalable experiences using the latest technologies.</p>
-            </div>
-            <div class="service-card">
-                <h3 data-i18n="service3Title">Visual Identity</h3>
-                <p data-i18n="service3Text">We build strong brands that connect emotionally with your audience.</p>
-            </div>
-        </div>
-    </section>
+        </nav>
+    </div>
 
+    <main>
+        <!-- Hero Section -->
+        <section id="hero">
+            <div class="hero-bg" aria-hidden="true"></div>
+            <div class="hero-gradient-orb hero-orb-1" aria-hidden="true"></div>
+            <div class="hero-gradient-orb hero-orb-2" aria-hidden="true"></div>
+            
+            <div class="hero-content">
+                <div class="hero-eyebrow">
+                    <svg viewBox="0 0 16 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M8 1L10 5.5L15 6L11.5 9.5L12.5 15L8 12.5L3.5 15L4.5 9.5L1 6L6 5.5L8 1Z" fill="currentColor"/>
+                    </svg>
+                    <span>Let's Startup Together</span>
+                </div>
+                
+                <h1 class="hero-title" data-i18n="heroTitle">
+                    Construyendo el mañana, <span class="highlight">hoy.</span>
+                </h1>
+                
+                <p class="hero-subtitle" data-i18n="heroSubtitle">
+                    Transformamos procesos descuidados en ventajas competitivas para tu PyME.
+                </p>
+                
+                <div class="hero-buttons">
+                    <button class="btn btn-primary" onclick="openContactModal()" data-cursor="button">
+                        <span data-i18n="heroBtn">Solicita presupuesto</span>
+                        <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                    </button>
+                    <a href="#servicios" class="btn btn-secondary" data-cursor="link">
+                        <span data-i18n="heroBtnSecondary">Descubre qué hacemos</span>
+                    </a>
+                </div>
+            </div>
+            
+            <div class="hero-scroll" aria-hidden="true">
+                <span data-i18n="scrollIndicator">Scroll</span>
+                <div class="scroll-line"></div>
+            </div>
+        </section>
+
+        <!-- Partner Logos / Marquee -->
+        <section class="logos-section" aria-label="Our partners">
+            <div class="logos-marquee">
+                <span class="logo-item">Erasmus+</span>
+                <span class="logo-item">•</span>
+                <span class="logo-item">eTwinning</span>
+                <span class="logo-item">•</span>
+                <span class="logo-item">Let's Startup Together</span>
+                <span class="logo-item">•</span>
+                <span class="logo-item">Canarias</span>
+                <span class="logo-item">•</span>
+                <span class="logo-item">PYMEs</span>
+                <span class="logo-item">•</span>
+                <span class="logo-item">Digitalización</span>
+                <span class="logo-item">•</span>
+                <span class="logo-item">Innovación</span>
+                <span class="logo-item">•</span>
+                <span class="logo-item">Erasmus+</span>
+                <span class="logo-item">•</span>
+                <span class="logo-item">eTwinning</span>
+                <span class="logo-item">•</span>
+                <span class="logo-item">Let's Startup Together</span>
+                <span class="logo-item">•</span>
+                <span class="logo-item">Canarias</span>
+                <span class="logo-item">•</span>
+                <span class="logo-item">PYMEs</span>
+                <span class="logo-item">•</span>
+                <span class="logo-item">Digitalización</span>
+                <span class="logo-item">•</span>
+                <span class="logo-item">Innovación</span>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="nosotros">
+            <div class="container">
+                <div class="about-grid">
+                    <div class="about-content">
+                        <span class="about-label" data-i18n="aboutLabel">Sobre nosotros</span>
+                        <h2 class="about-title" data-i18n="aboutTitle">
+                            Somos el puente entre tu visión y la transformación digital.
+                        </h2>
+                        <p class="about-text" data-i18n="aboutText">
+                            DigitAll nace en el marco del proyecto europeo Let's Startup Together, financiado por Erasmus+ y eTwinning. Somos una agencia de digitalización integral especializada en transformar los procesos internos de pequeñas y medianas empresas en ventajas competitivas mediante soluciones tecnológicas avanzadas, escalables y profesionales.
+                        </p>
+                        
+                        <div class="about-stats">
+                            <div class="stat-item animate-on-scroll stagger-1">
+                                <div class="stat-number">50<span>+</span></div>
+                                <div class="stat-label" data-i18n="stat1">PyMEs transformadas</div>
+                            </div>
+                            <div class="stat-item animate-on-scroll stagger-2">
+                                <div class="stat-number">98<span>%</span></div>
+                                <div class="stat-label" data-i18n="stat2">Satisfacción del cliente</div>
+                            </div>
+                            <div class="stat-item animate-on-scroll stagger-3">
+                                <div class="stat-number">3<span>+</span></div>
+                                <div class="stat-label" data-i18n="stat3">Países conectados</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="about-visual">
+                        <div class="about-card animate-on-scroll stagger-1">
+                            <div class="about-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h4 data-i18n="card1Title">Escalabilidad</h4>
+                            <p data-i18n="card1Text">Soluciones que crecen con tu negocio sin perder rendimiento.</p>
+                        </div>
+                        
+                        <div class="about-card animate-on-scroll stagger-2">
+                            <div class="about-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M12 6V12L16 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h4 data-i18n="card2Title">Rapidez</h4>
+                            <p data-i18n="card2Text">Entrega ágil sin comprometer la calidad del trabajo.</p>
+                        </div>
+                        
+                        <div class="about-card animate-on-scroll stagger-3">
+                            <div class="about-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M17 21V19C17 16.79 15.21 15 13 15H5C2.79 15 1 16.79 1 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <circle cx="9" cy="7" r="4" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M23 21V19C23 17.14 21.67 15.57 19.84 15.07" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                    <path d="M16 3.13C17.84 3.57 19.25 5.14 19.25 7C19.25 8.86 17.84 10.43 16 10.87" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                </svg>
+                            </div>
+                            <h4 data-i18n="card3Title">Cercanía</h4>
+                            <p data-i18n="card3Text">Relación personal y seguimiento continuo de cada proyecto.</p>
+                        </div>
+                        
+                        <div class="about-card animate-on-scroll stagger-4">
+                            <div class="about-card-icon">
+                                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="2"/>
+                                    <path d="M16 10L12 14L8 10" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </div>
+                            <h4 data-i18n="card4Title">Calidad</h4>
+                            <p data-i18n="card4Text">Estándares profesionales en cada línea de código y diseño.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Section -->
+        <section id="servicios">
+            <div class="container">
+                <div class="services-header">
+                    <span class="services-label" data-i18n="servicesLabel">Nuestros servicios</span>
+                    <h2 class="services-title" data-i18n="servicesTitle">
+                        Soluciones a medida para tu transformación digital.
+                    </h2>
+                    <p data-i18n="servicesSubtitle">
+                        Ofrecemos un catálogo completo de servicios diseñados para cubrir todas las necesidades de digitalización de tu PyME.
+                    </p>
+                </div>
+                
+                <div class="services-grid">
+                    <!-- Service 1 -->
+                    <article class="service-card animate-on-scroll stagger-1">
+                        <div class="service-card-icon">
+                            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 2L2 8L14 14L26 8L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 15L14 21L26 15" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M2 22L14 28L26 22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="service-card-number">01</span>
+                        <h3 data-i18n="service1Title">Transformación Digital</h3>
+                        <p data-i18n="service1Text">Analizamos, optimizamos y digitalizamos tus procesos internos para maximizar la eficiencia operativa de tu empresa.</p>
+                        <a href="#" class="service-card-link" data-cursor="link">
+                            <span>Saber más</span>
+                            <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </article>
+                    
+                    <!-- Service 2 -->
+                    <article class="service-card animate-on-scroll stagger-2">
+                        <div class="service-card-icon">
+                            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="2" y="6" width="24" height="16" rx="2" stroke="currentColor" stroke-width="2"/>
+                                <path d="M2 10H26" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="6" cy="8" r="1" fill="currentColor"/>
+                                <circle cx="10" cy="8" r="1" fill="currentColor"/>
+                                <path d="M8 15L12 19L20 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="service-card-number">02</span>
+                        <h3 data-i18n="service2Title">Desarrollo Web & Apps</h3>
+                        <p data-i18n="service2Text">Creamos experiencias digitales robustas y escalables: websites corporativos, aplicaciones web, e-commerce y más.</p>
+                        <a href="#" class="service-card-link" data-cursor="link">
+                            <span>Saber más</span>
+                            <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </article>
+                    
+                    <!-- Service 3 -->
+                    <article class="service-card animate-on-scroll stagger-3">
+                        <div class="service-card-icon">
+                            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M24 24V20C24 17.79 22.21 16 20 16H8C5.79 16 4 17.79 4 20V24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M14 16V12C14 10.9 13.1 10 12 10C10.9 10 10 10.9 10 12V16" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <circle cx="14" cy="8" r="4" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span class="service-card-number">03</span>
+                        <h3 data-i18n="service3Title">Identidad Visual</h3>
+                        <p data-i18n="service3Text">Diseñamos marcas memorables que conectan emocionalmente con tu audiencia y posicionan tu negocio.</p>
+                        <a href="#" class="service-card-link" data-cursor="link">
+                            <span>Saber más</span>
+                            <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </article>
+                    
+                    <!-- Service 4 -->
+                    <article class="service-card animate-on-scroll stagger-4">
+                        <div class="service-card-icon">
+                            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M4 22H24" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+                                <path d="M7 22V12L11 8L14 11L18 6L21 12V22" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="service-card-number">04</span>
+                        <h3 data-i18n="service4Title">CRM & ERP</h3>
+                        <p data-i18n="service4Text">Implementamos sistemas de gestión empresarial para centralizar clientes, proyectos y procesos.</p>
+                        <a href="#" class="service-card-link" data-cursor="link">
+                            <span>Saber más</span>
+                            <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </article>
+                    
+                    <!-- Service 5 -->
+                    <article class="service-card animate-on-scroll stagger-5">
+                        <div class="service-card-icon">
+                            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="4" y="4" width="20" height="20" rx="4" stroke="currentColor" stroke-width="2"/>
+                                <path d="M4 12H24" stroke="currentColor" stroke-width="2"/>
+                                <path d="M12 12V24" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </div>
+                        <span class="service-card-number">05</span>
+                        <h3 data-i18n="service5Title">Analítica y Datos</h3>
+                        <p data-i18n="service5Text">Implementamos dashboards y herramientas de analítica para tomar decisiones basadas en datos reales.</p>
+                        <a href="#" class="service-card-link" data-cursor="link">
+                            <span>Saber más</span>
+                            <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </article>
+                    
+                    <!-- Service 6 -->
+                    <article class="service-card animate-on-scroll stagger-5">
+                        <div class="service-card-icon">
+                            <svg viewBox="0 0 28 28" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M14 2L4 7V13C4 18.5 8.5 24.1 14 26C19.5 24.1 24 18.5 24 13V7L14 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M10 13L13 16L18 11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </div>
+                        <span class="service-card-number">06</span>
+                        <h3 data-i18n="service6Title">Ciberseguridad</h3>
+                        <p data-i18n="service6Text">Protegemos tu negocio digital con auditorías, políticas de seguridad y soluciones de defensa.</p>
+                        <a href="#" class="service-card-link" data-cursor="link">
+                            <span>Saber más</span>
+                            <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- CTA Section -->
+        <section id="cta">
+            <div class="container">
+                <div class="cta-container">
+                    <div class="cta-bg" aria-hidden="true"></div>
+                    <div class="cta-content">
+                        <h2 class="cta-title" data-i18n="ctaTitle">
+                            ¿Listo para transformar tu negocio?
+                        </h2>
+                        <p class="cta-text" data-i18n="ctaText">
+                            Solicita un presupuesto sin compromiso y descubre cómo podemos ayudarte a digitalizar tu PyME.
+                        </p>
+                        <div class="cta-buttons">
+                            <button class="btn btn-primary" onclick="openContactModal()" data-cursor="button">
+                                <span data-i18n="ctaBtn">Contactar ahora</span>
+                                <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                            </button>
+                            <a href="https://forms.gle/wRYAVqVNptJxTFdr5" class="btn btn-secondary" target="_blank" rel="noopener" data-cursor="link">
+                                <span data-i18n="ctaBtnSecondary">Formulario Google</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Video Presentation Section -->
+        <section id="presentacion">
+            <div class="container">
+                <div class="video-grid">
+                    <div class="video-content">
+                        <span class="section-label" data-i18n="videoLabel">Presentación</span>
+                        <h2 data-i18n="videoTitle">Conoce DigitAll</h2>
+                        <p data-i18n="videoText">Descubre cómo estamos transformando las PYMEs de Canarias y Europa a través de la digitalización. Nuestro proyecto, financiado por Erasmus+ y eTwinning, conecta empresas con soluciones tecnológicas de vanguardia.</p>
+                        <div class="video-features">
+                            <div class="video-feature">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                    <polyline points="22,4 12,14.01 9,11.01"/>
+                                </svg>
+                                <span data-i18n="videoFeature1">Soluciones personalizadas</span>
+                            </div>
+                            <div class="video-feature">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                    <polyline points="22,4 12,14.01 9,11.01"/>
+                                </svg>
+                                <span data-i18n="videoFeature2">Equipo internacional</span>
+                            </div>
+                            <div class="video-feature">
+                                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                    <path d="M22 11.08V12a10 10 0 11-5.93-9.14"/>
+                                    <polyline points="22,4 12,14.01 9,11.01"/>
+                                </svg>
+                                <span data-i18n="videoFeature3">Apoyo europeo</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="video-wrapper">
+                        <div class="video-container">
+                            <video id="companyVideo" poster="images/video-poster.jpg" controls preload="metadata">
+                                <source src="video/digitall-presentacion.mp4" type="video/mp4">
+                                <source src="video/digitall-presentacion.webm" type="video/webm">
+                                <p data-i18n="videoNotSupported">Tu navegador no soporta video HTML5. <a href="video/digitall-presentacion.mp4">Descarga el video</a>.</p>
+                            </video>
+                            <div class="video-overlay" id="videoOverlay">
+                                <button class="play-btn" onclick="playVideo()" aria-label="Reproducir video">
+                                    <svg viewBox="0 0 24 24" fill="currentColor">
+                                        <polygon points="5,3 19,12 5,21"/>
+                                    </svg>
+                                </button>
+                                <span data-i18n="videoPlayText">Ver presentación</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Location Section -->
+        <section id="ubicacion">
+            <div class="container">
+                <div class="location-grid">
+                    <div class="location-info">
+                        <span class="section-label" data-i18n="locationLabel">Ubicación</span>
+                        <h2 data-i18n="locationTitle">Nuestra Sede</h2>
+                        <p data-i18n="locationText">Estamos ubicados en el corazón tecnológico de Canarias. Nuestra ubicación nos permite servir tanto a empresas locales como conectar con proyectos de toda Europa.</p>
+                        <div class="location-details">
+                            <div class="location-item">
+                                <div class="location-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/>
+                                        <circle cx="12" cy="10" r="3"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <strong data-i18n="locationAddress">Dirección</strong>
+                                    <p data-i18n="locationAddressText">Avda. de la Universidad, S/N<br>38205 La Laguna, Tenerife<br>Canarias, España</p>
+                                </div>
+                            </div>
+                            <div class="location-item">
+                                <div class="location-icon">
+                                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                        <circle cx="12" cy="12" r="10"/>
+                                        <polyline points="12,6 12,12 16,14"/>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <strong data-i18n="locationHours">Horario</strong>
+                                    <p data-i18n="locationHoursText">Lunes - Viernes: 9:00 - 18:00<br>Fin de semana: Cerrado</p>
+                                </div>
+                            </div>
+                        </div>
+                        <button class="btn btn-secondary location-btn" onclick="getLocation()" data-cursor="button">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <line x1="12" y1="8" x2="12" y2="12"/>
+                                <line x1="12" y1="16" x2="12.01" y2="16"/>
+                            </svg>
+                            <span data-i18n="locationBtn">Ver cómo llegar</span>
+                        </button>
+                    </div>
+                    <div class="location-map">
+                        <div id="mapContainer" class="map-container">
+                            <iframe 
+                                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3506.487474527!2d-16.3169848!3d28.4812187!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xc41cbe0000000001%3A0x1!2zMjjCsDI4JzUwLjkiTiAxNsKwMTknMDAuNiJX!5e0!3m2!1ses!2ses!4v1700000000000!5m2!1ses!2ses" 
+                                width="100%" 
+                                height="100%" 
+                                style="border:0;" 
+                                allowfullscreen="" 
+                                loading="lazy" 
+                                referrerpolicy="no-referrer-when-downgrade"
+                                title="DigitAll Office Location">
+                            </iframe>
+                        </div>
+                        <div class="map-overlay" id="mapOverlay">
+                            <span data-i18n="locationMapText">La Laguna, Tenerife</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Join Team Section (FOL Module) -->
+        <section id="equipo">
+            <div class="container">
+                <div class="team-header">
+                    <span class="section-label" data-i18n="teamLabel">Únete al equipo</span>
+                    <h2 data-i18n="teamTitle">Trabaja con Nosotros</h2>
+                    <p data-i18n="teamText">¿Te apasiona la transformación digital? Únete a nuestro equipo internacional y ayuda a las PYMEs europeas a alcanzar su máximo potencial.</p>
+                </div>
+                <div class="team-grid">
+                    <div class="team-card">
+                        <div class="team-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <rect x="2" y="3" width="20" height="14" rx="2" ry="2"/>
+                                <line x1="8" y1="21" x2="16" y2="21"/>
+                                <line x1="12" y1="17" x2="12" y2="21"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="teamPosition1">Desarrollador Web Junior</h3>
+                        <p data-i18n="teamPosition1Desc">Buscamos desarrolladores con ganas de aprender. HTML, CSS, JavaScript y actitud positiva.</p>
+                        <div class="team-tags">
+                            <span>Remote</span>
+                            <span>Jr</span>
+                            <span>Part-time</span>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polygon points="12,2 2,7 12,12 22,7 12,2"/>
+                                <polyline points="2,17 12,22 22,17"/>
+                                <polyline points="2,12 12,17 22,12"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="teamPosition2">Consultor de Digitalización</h3>
+                        <p data-i18n="teamPosition2Desc">Analista de procesos con experiencia en soluciones tecnológicas para empresas.</p>
+                        <div class="team-tags">
+                            <span>Hybrid</span>
+                            <span>Senior</span>
+                            <span>Full-time</span>
+                        </div>
+                    </div>
+                    <div class="team-card">
+                        <div class="team-card-icon">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M12 2L2 7l10 5 10-5-10-5z"/>
+                                <path d="M2 17l10 5 10-5"/>
+                                <path d="M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <h3 data-i18n="teamPosition3">Diseñador UX/UI</h3>
+                        <p data-i18n="teamPosition3Desc">Creativo con experiencia en diseño de interfaces y prototipado.</p>
+                        <div class="team-tags">
+                            <span>Remote</span>
+                            <span>Mid</span>
+                            <span>Freelance</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-benefits">
+                    <h3 data-i18n="teamBenefitsTitle">¿Por qué trabajar con nosotros?</h3>
+                    <div class="benefits-grid">
+                        <div class="benefit-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                            <div>
+                                <strong data-i18n="benefit1Title">Horario Flexible</strong>
+                                <p data-i18n="benefit1Text">Organiza tu tiempo según tus necesidades</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+                                <polyline points="9,22 9,12 15,12 15,22"/>
+                            </svg>
+                            <div>
+                                <strong data-i18n="benefit2Title">Trabajo Remoto</strong>
+                                <p data-i18n="benefit2Text">Trabaja desde cualquier lugar de Europa</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/>
+                                <circle cx="9" cy="7" r="4"/>
+                                <path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+                            </svg>
+                            <div>
+                                <strong data-i18n="benefit3Title">Equipo Internacional</strong>
+                                <p data-i18n="benefit3Text">Colabora con compañeros de toda Europa</p>
+                            </div>
+                        </div>
+                        <div class="benefit-item">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M2 3h6a4 4 0 014 4v14a3 3 0 00-3-3H2z"/>
+                                <path d="M22 3h-6a4 4 0 00-4 4v14a3 3 0 013-3h7z"/>
+                            </svg>
+                            <div>
+                                <strong data-i18n="benefit4Title">Formación Continua</strong>
+                                <p data-i18n="benefit4Text">Acceso a cursos y certificaciones</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="team-cta">
+                    <p data-i18n="teamCtaText">¿Interesado? Envíanos tu CV a <a href="mailto:rrhh@digitallcanarias.com">rrhh@digitallcanarias.com</a></p>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer / Contact -->
     <footer id="contacto">
-        <h2 data-i18n="contactTitle">Contact</h2>
-        <p data-i18n="contactSubtitle">Ready to get started? Write to us:</p>
-        <p><strong data-i18n="email">Email:</strong> info@digitallcanarias.com</p>
-        <p><strong data-i18n="phone">Phone:</strong> +34 922 000 000</p>
-        <hr>
-        <p data-i18n="footer">&copy; 2026 DigitAll Canarias - All rights reserved.</p>
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="#hero" class="footer-logo" data-cursor="link">
+                        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="20" cy="20" r="18" stroke="url(#footer-logo-gradient)" stroke-width="2"/>
+                            <path d="M12 20L20 12L28 20L20 28Z" fill="url(#footer-logo-gradient)"/>
+                            <defs>
+                                <linearGradient id="footer-logo-gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" stop-color="#22d3ee"/>
+                                    <stop offset="100%" stop-color="#a855f7"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span>DigitAll</span>
+                    </a>
+                    <p data-i18n="footerText">
+                        Agencia de digitalización integral para PYMEs. Nace en el marco del proyecto europeo Let's Startup Together, financiado por la Comisión Europea.
+                    </p>
+                    <div class="footer-social">
+                        <a href="#" class="social-link" aria-label="LinkedIn" data-cursor="link">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M16 8C17.5913 8 19.1174 8.63214 20.2426 9.75736C21.3679 10.8826 22 12.4087 22 14V21H18V14C18 13.4696 17.7893 12.9609 17.4142 12.5858C17.0391 12.2107 16.5304 12 16 12C15.4696 12 14.9609 12.2107 14.5858 12.5858C14.2107 12.9609 14 13.4696 14 14V21H10V14C10 12.4087 10.6321 10.8826 11.7574 9.75736C12.8826 8.63214 14.4087 8 16 8Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <rect x="2" y="9" width="4" height="12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                <circle cx="4" cy="4" r="2" stroke="currentColor" stroke-width="2"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Twitter" data-cursor="link">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M22 4.01C21 4.5 20.02 4.699 19 5C17.879 3.735 16.217 3.665 14.62 4.263C13.023 4.861 12.004 6.323 12 8.01V9.01C8.755 9.083 5.865 7.605 4 5.01C4 5.01 -0.182 12.94 8 17.01C5.942 18.398 3.846 19.299 1 19.01C4.551 21.15 8.385 21.459 12 20.01C15.615 18.561 18.555 15.557 19.905 11.81C20.332 10.82 20.553 9.773 20.553 8.71C20.553 8.474 20.531 8.239 20.497 8.01C21.484 7.356 22.353 6.55 23 5.65C22.184 6.083 21.314 6.39 20.41 6.56C21.299 6.01 22.032 5.194 22.51 4.23C21.653 4.719 20.733 5.085 19.77 5.31C19.023 4.225 17.952 3.438 16.722 3.049C15.492 2.66 14.17 2.687 12.961 3.127C11.752 3.567 10.716 4.402 9.99205 5.512C9.26804 6.622 8.89103 7.947 8.91604 9.3C6.25404 9.138 3.72503 8.167 1.65002 6.52C-0.424976 4.873 -1.77498 2.56 -0.424976 0.0100098C2.12502 1.82001 5.09403 2.71001 7.96503 2.92001C7.37603 1.36901 8.00802 -0.000990156 9.50002 -0.000990156C10.702 -0.0279902 11.841 0.54801 12.541 1.51901C13.241 2.49001 13.413 3.71701 13.002 4.84301C14.164 4.80501 15.305 4.54001 16.363 4.06501C16.422 6.08701 17.491 7.95201 19.189 9.09901C20.887 10.246 22.98 10.522 23 13.01C23 13.01 22.253 17.01 16 17.01C13.691 18.655 10.854 19.508 8 19C9.50602 20.157 11.282 20.889 13.165 21.129C15.048 21.369 16.974 21.109 18.735 20.376C20.496 19.643 22.026 18.463 23.19 16.947C24.353 15.43 25.11 13.631 25.387 11.72C25.664 9.80901 25.452 7.85801 24.772 6.05001L24.27 5.05001" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            </svg>
+                        </a>
+                        <a href="#" class="social-link" aria-label="Instagram" data-cursor="link">
+                            <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="12" cy="12" r="4" stroke="currentColor" stroke-width="2"/>
+                                <circle cx="18" cy="6" r="1" fill="currentColor"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 data-i18n="footerNav">Navegación</h4>
+                    <ul class="footer-links">
+                        <li><a href="#hero" data-i18n="home">Inicio</a></li>
+                        <li><a href="#nosotros" data-i18n="about">Nosotros</a></li>
+                        <li><a href="#servicios" data-i18n="services">Servicios</a></li>
+                        <li><a href="#contacto" data-i18n="contact">Contacto</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h4 data-i18n="footerContact">Contacto</h4>
+                    <ul class="footer-links">
+                        <li><a href="mailto:info@digitallcanarias.com">info@digitallcanarias.com</a></li>
+                        <li><a href="tel:+34922000000">+34 922 000 000</a></li>
+                        <li><a href="#" data-i18n="footerLocation">Canarias, España</a></li>
+                    </ul>
+                </div>
+            </div>
+            
+                <div class="footer-bottom">
+                    <p class="footer-copyright">
+                        © 2026 DigitAll Canarias - <span data-i18n="footerRights">Todos los derechos reservados.</span>
+                    </p>
+                    <div class="footer-legal">
+                        <button class="footer-legal-link" onclick="openLegalModal('legal')" data-i18n="legalNotice">Aviso Legal</button>
+                        <button class="footer-legal-link" onclick="openLegalModal('privacy')" data-i18n="privacyPolicy">Política de Privacidad</button>
+                        <button class="footer-legal-link" onclick="openLegalModal('cookies')" data-i18n="cookiesPolicy">Política de Cookies</button>
+                    </div>
+                </div>
+        </div>
     </footer>
 
+    <!-- Contact Modal -->
+    <div class="contact-modal-overlay" id="contact-modal" aria-hidden="true" role="dialog" aria-labelledby="modal-title">
+        <div class="contact-modal">
+            <div class="modal-header">
+                <h3 id="modal-title" data-i18n="modalTitle">Solicita tu presupuesto</h3>
+                <button class="modal-close" onclick="closeContactModal()" aria-label="Cerrar">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            
+            <form id="contact-form" onsubmit="handleFormSubmit(event)">
+                <div class="form-group">
+                    <label for="name" data-i18n="formName">Nombre completo</label>
+                    <input type="text" id="name" name="name" required placeholder="María García">
+                </div>
+                
+                <div class="form-group">
+                    <label for="email" data-i18n="formEmail">Correo electrónico</label>
+                    <input type="email" id="email" name="email" required placeholder="maria@tuempresa.com">
+                </div>
+                
+                <div class="form-group">
+                    <label for="company" data-i18n="formCompany">Empresa</label>
+                    <input type="text" id="company" name="company" placeholder="Tu Empresa S.L.">
+                </div>
+                
+                <div class="form-group">
+                    <label for="service" data-i18n="formService">Servicio interesado</label>
+                    <select id="service" name="service" required>
+                        <option value="" data-i18n="formSelectOption">Selecciona una opción</option>
+                        <option value="transformacion" data-i18n="service1Title">Transformación Digital</option>
+                        <option value="desarrollo" data-i18n="service2Title">Desarrollo Web & Apps</option>
+                        <option value="identidad" data-i18n="service3Title">Identidad Visual</option>
+                        <option value="crm" data-i18n="service4Title">CRM & ERP</option>
+                        <option value="analitica" data-i18n="service5Title">Analítica y Datos</option>
+                        <option value="ciberseguridad" data-i18n="service6Title">Ciberseguridad</option>
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="message" data-i18n="formMessage">Cuéntanos tu proyecto</label>
+                    <textarea id="message" name="message" required placeholder="Describe brevemente tu situación actual y qué te gustaría conseguir..."></textarea>
+                </div>
+                
+                <button type="submit" class="btn btn-primary form-submit" data-cursor="button">
+                    <span data-i18n="formSubmit">Enviar solicitud</span>
+                    <svg viewBox="0 0 18 18" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M3 9H15M15 9L10 4M15 9L10 14" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Cookie Consent Banner -->
+    <div class="cookie-consent" id="cookie-consent" role="dialog" aria-labelledby="cookie-title" aria-describedby="cookie-desc">
+        <div class="cookie-content">
+            <div class="cookie-icon">
+                <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
+                    <circle cx="8" cy="9" r="1.5" fill="currentColor"/>
+                    <circle cx="15" cy="8" r="1" fill="currentColor"/>
+                    <circle cx="14" cy="14" r="1.5" fill="currentColor"/>
+                    <circle cx="9" cy="15" r="1" fill="currentColor"/>
+                </svg>
+            </div>
+            <div class="cookie-text">
+                <h3 id="cookie-title" data-i18n="cookieTitle">Utilizamos cookies</h3>
+                <p id="cookie-desc" data-i18n="cookieDesc">Utilizamos cookies para mejorar tu experiencia. Al continuar navegando, aceptas nuestra política de cookies.</p>
+            </div>
+            <div class="cookie-actions">
+                <button class="btn btn-cookie-cookies" onclick="openLegalModal('cookies')" data-cursor="button">
+                    <span data-i18n="cookieMoreInfo">Más información</span>
+                </button>
+                <button class="btn btn-cookie-reject" onclick="rejectCookies()" data-cursor="button">
+                    <span data-i18n="cookieReject">Rechazar</span>
+                </button>
+                <button class="btn btn-cookie-accept" onclick="acceptCookies()" data-cursor="button">
+                    <span data-i18n="cookieAccept">Aceptar</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Legal Notice Modal -->
+    <div class="legal-modal-overlay" id="legal-modal" aria-hidden="true" role="dialog" aria-labelledby="legal-modal-title">
+        <div class="legal-modal">
+            <div class="modal-header">
+                <h3 id="legal-modal-title" data-i18n="legalNoticeTitle">Aviso Legal</h3>
+                <button class="modal-close" onclick="closeLegalModal()" aria-label="Cerrar">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="legal-modal-content">
+                <section>
+                    <h4 data-i18n="legalSection1Title">Información General</h4>
+                    <p data-i18n="legalSection1Content">En cumplimiento con el deber de información dispuesto en la Ley 34/2002 de Servicios de la Sociedad de la Información y del Comercio Electrónico (LSSI-CE), le informamos que el presente sitio web es propiedad de DigitAll Canarias, una iniciativa del proyecto europeo "Let's Startup Together", financiado por el programa Erasmus+ y eTwinning de la Unión Europea.</p>
+                </section>
+                <section>
+                    <h4 data-i18n="legalSection2Title">Datos de la Empresa</h4>
+                    <p data-i18n="legalSection2Content"><strong>Denominación social:</strong> DigitAll Canarias<br>
+                    <strong>Proyecto:</strong> Let's Startup Together<br>
+                    <strong>Financiado por:</strong> Comisión Europea - Erasmus+ y eTwinning<br>
+                    <strong>Sede:</strong> Canarias, España<br>
+                    <strong>Correo electrónico:</strong> info@digitallcanarias.com</p>
+                </section>
+                <section>
+                    <h4 data-i18n="legalSection3Title">Propiedad Intelectual</h4>
+                    <p data-i18n="legalSection3Content">Todos los contenidos del presente sitio web, incluyendo, a título enunciativo y no limitativo: textos, fotografías, gráficos, imágenes, iconos, tecnología, software, diseño, código fuente y estructura general, son propiedad de DigitAll Canarias o de sus respectivos autores, y están protegidos por la normativa de propiedad intelectual e industrial.</p>
+                    <p data-i18n="legalSection3Content2">Queda expresamente prohibido reproducir, distribuir, comunicar públicamente, transformar o modificar cualquier contenido del sitio web sin la autorización expresa y por escrito de DigitAll Canarias.</p>
+                </section>
+                <section>
+                    <h4 data-i18n="legalSection4Title">Ley Aplicable y Jurisdicción</h4>
+                    <p data-i18n="legalSection4Content">El presente aviso legal se rige por la legislación española vigente. Para cualquier controversia que pudiera derivarse del uso de los servicios ofrecidos o del contenido del sitio web, las partes se someten a los Juzgados y Tribunales de la Comunidad Autónoma de Canarias, renunciando expresamente a cualquier otro fuero que pudiera corresponderles.</p>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Policy Modal -->
+    <div class="legal-modal-overlay" id="privacy-modal" aria-hidden="true" role="dialog" aria-labelledby="privacy-modal-title">
+        <div class="legal-modal">
+            <div class="modal-header">
+                <h3 id="privacy-modal-title" data-i18n="privacyPolicyTitle">Política de Privacidad</h3>
+                <button class="modal-close" onclick="closeLegalModal()" aria-label="Cerrar">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="legal-modal-content">
+                <section>
+                    <h4 data-i18n="privacySection1Title">Responsable del Tratamiento</h4>
+                    <p data-i18n="privacySection1Content"><strong>Responsable:</strong> DigitAll Canarias - Proyecto Let's Startup Together<br>
+                    <strong>Financiado por:</strong> Comisión Europea<br>
+                    <strong>Contacto:</strong> info@digitallcanarias.com<br>
+                    <strong>Delegado de Protección de Datos:</strong> Puede contactar a través de nuestro correo electrónico.</p>
+                </section>
+                <section>
+                    <h4 data-i18n="privacySection2Title">Finalidad del Tratamiento</h4>
+                    <p data-i18n="privacySection2Content">Los datos personales que nos facilite a través de los formularios de contacto o solicitud de presupuesto serán tratados con las siguientes finalidades:</p>
+                    <ul>
+                        <li data-i18n="privacyPurpose1">Gestionar y responder a sus consultas y solicitudes de información.</li>
+                        <li data-i18n="privacyPurpose2">Enviarle información sobre nuestros servicios, cuando así lo solicite.</li>
+                        <li data-i18n="privacyPurpose3">Mantener una comunicación comercial, siempre con su consentimiento previo.</li>
+                        <li data-i18n="privacyPurpose4">Mejorar la experiencia de usuario en nuestro sitio web.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h4 data-i18n="privacySection3Title">Base Legal</h4>
+                    <p data-i18n="privacySection3Content">El tratamiento de sus datos se realiza conforme a las siguientes bases legales:</p>
+                    <ul>
+                        <li data-i18n="privacyLegal1"><strong>Consentimiento:</strong> Para el envío de información comercial y gestión de consultas.</li>
+                        <li data-i18n="privacyLegal2"><strong>Ejecución de un contrato:</strong> Para la prestación de los servicios solicitados.</li>
+                        <li data-i18n="privacyLegal3"><strong>Interés legítimo:</strong> Para mejorar nuestros servicios y la seguridad del sitio web.</li>
+                    </ul>
+                </section>
+                <section>
+                    <h4 data-i18n="privacySection4Title">Conservación de los Datos</h4>
+                    <p data-i18n="privacySection4Content">Sus datos personales serán conservados durante el tiempo estrictamente necesario para cumplir con las finalidades descritas, y en todo caso durante los plazos de conservación establecidos por la legislación aplicable. Los datos utilizados para el envío de comunicaciones comerciales serán conservados hasta que revoque su consentimiento.</p>
+                </section>
+                <section>
+                    <h4 data-i18n="privacySection5Title">Sus Derechos</h4>
+                    <p data-i18n="privacySection5Content">Tiene derecho a acceder, rectificar, suprimir, limitar el tratamiento, oponerse al tratamiento, y a la portabilidad de sus datos. Para ejercer cualquiera de estos derechos, puede enviar una solicitud a través de nuestro correo electrónico.</p>
+                    <p data-i18n="privacySection5Content2">En particular, usted tiene:</p>
+                    <ul>
+                        <li data-i18n="privacyRight1"><strong>Derecho de acceso:</strong> Conocer qué datos personales estamos tratando.</li>
+                        <li data-i18n="privacyRight2"><strong>Derecho de rectificación:</strong> Corregir datos inexactos o incompletos.</li>
+                        <li data-i18n="privacyRight3"><strong>Derecho de supresión:</strong> Solicitar la eliminación de sus datos.</li>
+                        <li data-i18n="privacyRight4"><strong>Derecho a la portabilidad:</strong> Recibir sus datos en un formato estructurado.</li>
+                        <li data-i18n="privacyRight5"><strong>Derecho de oposición:</strong> Oponerse al tratamiento de sus datos.</li>
+                    </ul>
+                    <p data-i18n="privacySection5Content3">También tiene derecho a presentar una reclamación ante la autoridad de control competente (Agencia Española de Protección de Datos - AEPD) si considera que sus derechos han sido vulnerados.</p>
+                </section>
+                <section>
+                    <h4 data-i18n="privacySection6Title">Contacto</h4>
+                    <p data-i18n="privacySection6Content">Para cualquier cuestión relativa a la protección de sus datos personales, puede contactar con nosotros en: <a href="mailto:info@digitallcanarias.com">info@digitallcanarias.com</a></p>
+                </section>
+            </div>
+        </div>
+    </div>
+
+    <!-- Cookie Policy Modal -->
+    <div class="legal-modal-overlay" id="cookies-modal" aria-hidden="true" role="dialog" aria-labelledby="cookies-modal-title">
+        <div class="legal-modal">
+            <div class="modal-header">
+                <h3 id="cookies-modal-title" data-i18n="cookiePolicyTitle">Política de Cookies</h3>
+                <button class="modal-close" onclick="closeLegalModal()" aria-label="Cerrar">
+                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M18 6L6 18M6 6L18 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="legal-modal-content">
+                <section>
+                    <h4 data-i18n="cookiePolicySection1Title">¿Qué son las Cookies?</h4>
+                    <p data-i18n="cookiePolicySection1Content">Las cookies son pequeños archivos de texto que se almacenan en su dispositivo (ordenador, tablet, smartphone) cuando visita un sitio web. Las cookies nos permiten reconocer su dispositivo y recordar sus preferencias, mejorando así su experiencia de navegación.</p>
+                </section>
+                <section>
+                    <h4 data-i18n="cookiePolicySection2Title">Tipos de Cookies que Utilizamos</h4>
+                    <p data-i18n="cookiePolicySection2Content">Nuestro sitio web utiliza los siguientes tipos de cookies:</p>
+                    
+                    <div class="cookie-table-container">
+                        <table class="cookie-table">
+                            <thead>
+                                <tr>
+                                    <th data-i18n="cookieTableType">Tipo</th>
+                                    <th data-i18n="cookieTableName">Nombre</th>
+                                    <th data-i18n="cookieTablePurpose">Finalidad</th>
+                                    <th data-i18n="cookieTableDuration">Duración</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr>
+                                    <td><span class="cookie-badge essential" data-i18n="cookieEssential">Esenciales</span></td>
+                                    <td data-i18n="cookieEssentialName">cookie_consent</td>
+                                    <td data-i18n="cookieEssentialPurpose">Almacena su preferencia sobre el uso de cookies</td>
+                                    <td data-i18n="cookieEssentialDuration">1 año</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="cookie-badge essential" data-i18n="cookieEssential">Esenciales</span></td>
+                                    <td data-i18n="cookieEssentialName2">language_preference</td>
+                                    <td data-i18n="cookieEssentialPurpose2">Recuerda su idioma preferido</td>
+                                    <td data-i18n="cookieEssentialDuration2">1 año</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="cookie-badge analytics" data-i18n="cookieAnalytics">Analíticas</span></td>
+                                    <td data-i18n="cookieAnalyticsName">_ga, _gid</td>
+                                    <td data-i18n="cookieAnalyticsPurpose">Nos ayudan a entender cómo los visitantes interactúan con nuestro sitio web</td>
+                                    <td data-i18n="cookieAnalyticsDuration">2 años / 24h</td>
+                                </tr>
+                                <tr>
+                                    <td><span class="cookie-badge marketing" data-i18n="cookieMarketing">Marketing</span></td>
+                                    <td data-i18n="cookieMarketingName">_fbp</td>
+                                    <td data-i18n="cookieMarketingPurpose">Utilizado por Facebook para mostrarle publicidad relevante</td>
+                                    <td data-i18n="cookieMarketingDuration">3 meses</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                <section>
+                    <h4 data-i18n="cookiePolicySection3Title">Cookies Esenciales</h4>
+                    <p data-i18n="cookiePolicySection3Content">Las cookies esenciales son necesarias para que el sitio web funcione correctamente. Estas cookies permiten core funcionalidades como la navegación, el acceso a áreas seguras y la的记忆 de sus preferencias. Sin estas cookies, el sitio web no puede funcionar correctamente.</p>
+                </section>
+                <section>
+                    <h4 data-i18n="cookiePolicySection4Title">Cookies Analíticas</h4>
+                    <p data-i18n="cookiePolicySection4Content">Las cookies analíticas nos ayudan a entender cómo los visitantes interactúan con nuestro sitio web, recopilando información de forma anónima. Esta información nos permite mejorar la estructura y el contenido de nuestro sitio.</p>
+                </section>
+                <section>
+                    <h4 data-i18n="cookiePolicySection5Title">Cookies de Marketing</h4>
+                    <p data-i18n="cookiePolicySection5Content">Las cookies de marketing se utilizan para rastrear a los visitantes en los sitios web. La intención es mostrar anuncios que sean relevantes y atractivos para el usuario individual, aumentando así su valor para los anunciantes.</p>
+                </section>
+                <section>
+                    <h4 data-i18n="cookiePolicySection6Title">Gestión de Cookies</h4>
+                    <p data-i18n="cookiePolicySection6Content">Puede gestionar sus preferencias de cookies en cualquier momento haciendo clic en "Configurar" en nuestro banner de cookies, o contactando con nosotros a través de nuestro correo electrónico.</p>
+                    <p data-i18n="cookiePolicySection6Content2">También puede configurar su navegador para bloquear o eliminar cookies. A continuación, le proporcionamos enlaces a las instrucciones para los principales navegadores:</p>
+                    <ul>
+                        <li><a href="https://support.google.com/chrome/answer/95647" target="_blank" rel="noopener" data-i18n="cookieBrowser1">Google Chrome</a></li>
+                        <li><a href="https://support.mozilla.org/es/kb/Borrar%20cookies" target="_blank" rel="noopener" data-i18n="cookieBrowser2">Mozilla Firefox</a></li>
+                        <li><a href="https://support.apple.com/es-es/guide/safari/sfri11471/mac" target="_blank" rel="noopener" data-i18n="cookieBrowser3">Safari</a></li>
+                        <li><a href="https://support.microsoft.com/es-es/windows/microsoft-edge-eliminación-de-cookies-y-datos-de-sitios-web-63947406-40ac-c3b8-57b9-2a946a29ae09" target="_blank" rel="noopener" data-i18n="cookieBrowser4">Microsoft Edge</a></li>
+                    </ul>
+                </section>
+                <section>
+                    <h4 data-i18n="cookiePolicySection7Title">Actualizaciones</h4>
+                    <p data-i18n="cookiePolicySection7Content">Podemos actualizar esta Política de Cookies periódicamente. Cualquier cambio será publicado en esta página. Le recomendamos revisar esta política regularmente para mantenerse informado sobre cualquier actualización.</p>
+                </section>
+            </div>
+        </div>
+    </div>
+
     <script>
+        // ============================================================
+        // Custom Cursor
+        // ============================================================
+        const cursor = document.querySelector('.cursor');
+        const cursorDot = document.querySelector('.cursor-dot');
+        let mouseX = 0, mouseY = 0;
+        let cursorX = 0, cursorY = 0;
+
+        document.addEventListener('mousemove', (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            cursorDot.style.left = mouseX + 'px';
+            cursorDot.style.top = mouseY + 'px';
+        });
+
+        // Smooth cursor animation
+        function animateCursor() {
+            const dx = mouseX - cursorX;
+            const dy = mouseY - cursorY;
+            cursorX += dx * 0.15;
+            cursorY += dy * 0.15;
+            cursor.style.left = cursorX + 'px';
+            cursor.style.top = cursorY + 'px';
+            requestAnimationFrame(animateCursor);
+        }
+        animateCursor();
+
+        // Cursor hover effects
+        document.querySelectorAll('[data-cursor="link"], a, button').forEach(el => {
+            el.addEventListener('mouseenter', () => cursor.classList.add('hover'));
+            el.addEventListener('mouseleave', () => cursor.classList.remove('hover'));
+        });
+
+        // ============================================================
+        // Header Scroll Effect
+        // ============================================================
+        const header = document.getElementById('header');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // ============================================================
+        // Language Selector
+        // ============================================================
         function toggleLanguageMenu() {
-            const menu = document.getElementById('language-menu');
-            menu.classList.toggle('show');
+            const selector = document.getElementById('language-selector');
+            const btn = selector.querySelector('.lang-dropdown-btn');
+            const isActive = selector.classList.toggle('active');
+            btn.setAttribute('aria-expanded', isActive);
         }
 
         async function changeLanguage(lang) {
             try {
-                // 1. Intentamos cargar el archivo JSON (ej: es.json)
                 const response = await fetch(`lang/${lang}.json`);
-                if (!response.ok) throw new Error(`No se pudo cargar el archivo ${lang}.json`);
-
+                if (!response.ok) throw new Error(`Could not load ${lang}.json`);
+                
                 const texts = await response.json();
-
-                // 2. Actualizamos la bandera del botón principal
                 const flags = {
                     'en': '🇬🇧',
                     'es': '🇪🇸',
                     'pl': '🇵🇱',
                     'el': '🇬🇷'
                 };
-                document.getElementById('current-flag').innerText = flags[lang];
-
-                // 3. Buscamos todos los elementos con el atributo data-i18n
+                
+                document.getElementById('current-flag').textContent = flags[lang];
+                
+                // Update all translatable elements
                 document.querySelectorAll('[data-i18n]').forEach(element => {
                     const key = element.getAttribute('data-i18n');
                     if (texts[key]) {
-                        // Usamos innerHTML por si el JSON tiene etiquetas como <span>
                         element.innerHTML = texts[key];
                     }
                 });
-
-                // 4. Cerramos el menú
+                
+                // Update active state in language menu
+                document.querySelectorAll('.lang-option').forEach(option => {
+                    option.classList.toggle('active', option.dataset.lang === lang);
+                });
+                
+                // Update HTML lang attribute
+                document.documentElement.lang = lang;
+                
                 toggleLanguageMenu();
-                console.log(`Idioma cambiado a: ${lang}`);
-
+                console.log(`Language changed to: ${lang}`);
+                
             } catch (error) {
-                console.error("Error al cambiar el idioma:", error);
-                alert("Error al cargar el archivo de idioma. Asegúrate de estar usando un servidor local (Live Server).");
+                console.error('Error loading language:', error);
+                alert('Error loading language file. Please ensure you are using a local server.');
             }
         }
 
-        // Cerrar si se hace clic fuera
-        window.onclick = function(event) {
-            if (!event.target.closest('.language-selector')) {
-                const menu = document.getElementById('language-menu');
-                if (menu.classList.contains('show')) {
-                    menu.classList.remove('show');
+        // Close language menu when clicking outside
+        document.addEventListener('click', (event) => {
+            const selector = document.getElementById('language-selector');
+            if (!selector.contains(event.target)) {
+                selector.classList.remove('active');
+                selector.querySelector('.lang-dropdown-btn').setAttribute('aria-expanded', 'false');
+            }
+        });
+
+        // ============================================================
+        // Scroll Animations
+        // ============================================================
+        const observerOptions = {
+            root: null,
+            rootMargin: '0px',
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.animate-on-scroll').forEach(el => {
+            observer.observe(el);
+        });
+
+        // ============================================================
+        // Contact Modal
+        // ============================================================
+        function openContactModal() {
+            const modal = document.getElementById('contact-modal');
+            modal.classList.add('active');
+            modal.setAttribute('aria-hidden', 'false');
+            document.body.style.overflow = 'hidden';
+            // Focus first input
+            setTimeout(() => {
+                modal.querySelector('input').focus();
+            }, 300);
+        }
+
+        function closeContactModal() {
+            const modal = document.getElementById('contact-modal');
+            modal.classList.remove('active');
+            modal.setAttribute('aria-hidden', 'true');
+            document.body.style.overflow = '';
+        }
+
+        // Close modal on overlay click
+        document.getElementById('contact-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'contact-modal') {
+                closeContactModal();
+            }
+        });
+
+        // Close modal on Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeContactModal();
+                closeLegalModal();
+            }
+        });
+
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+            const formData = new FormData(form);
+            
+            // Simulate form submission
+            const submitBtn = form.querySelector('.form-submit span');
+            const originalText = submitBtn.textContent;
+            submitBtn.textContent = 'Enviando...';
+            submitBtn.disabled = true;
+            
+            setTimeout(() => {
+                alert('¡Gracias por tu mensaje! Te contactaremos pronto.');
+                form.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                closeContactModal();
+            }, 1500);
+        }
+
+        // ============================================================
+        // Geolocation - Show location (GDPR compliant)
+        // ============================================================
+        function showLocation() {
+            if (navigator.geolocation) {
+                navigator.geolocation.getCurrentPosition(
+                    (position) => {
+                        console.log('Location accessed:', position.coords.latitude, position.coords.longitude);
+                    },
+                    (error) => {
+                        console.log('Location access denied or error');
+                    },
+                    { enableHighAccuracy: true, timeout: 5000 }
+                );
+            }
+        }
+
+        // ============================================================
+        // Cookie Consent
+        // ============================================================
+        const COOKIE_CONSENT_KEY = 'digitall_cookie_consent';
+        const COOKIE_CONSENT_VERSION = '1.0';
+
+        function checkCookieConsent() {
+            const consent = localStorage.getItem(COOKIE_CONSENT_KEY);
+            return consent ? JSON.parse(consent) : null;
+        }
+
+        function showCookieConsent() {
+            const banner = document.getElementById('cookie-consent');
+            if (banner) {
+                banner.classList.add('active');
+            }
+        }
+
+        function hideCookieConsent() {
+            const banner = document.getElementById('cookie-consent');
+            if (banner) {
+                banner.classList.remove('active');
+            }
+        }
+
+        function acceptCookies() {
+            const consent = {
+                version: COOKIE_CONSENT_VERSION,
+                accepted: true,
+                acceptedAt: new Date().toISOString(),
+                essential: true,
+                analytics: true,
+                marketing: true
+            };
+            localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(consent));
+            hideCookieConsent();
+            console.log('Cookie consent: All cookies accepted');
+        }
+
+        function rejectCookies() {
+            const consent = {
+                version: COOKIE_CONSENT_VERSION,
+                accepted: false,
+                rejectedAt: new Date().toISOString(),
+                essential: true,
+                analytics: false,
+                marketing: false
+            };
+            localStorage.setItem(COOKIE_CONSENT_KEY, JSON.stringify(consent));
+            hideCookieConsent();
+            console.log('Cookie consent: Only essential cookies enabled');
+        }
+
+        function getCookieConsentStatus() {
+            return checkCookieConsent();
+        }
+
+        // Initialize cookie consent check
+        function initCookieConsent() {
+            const consent = checkCookieConsent();
+            if (!consent) {
+                // Show banner if no consent recorded
+                setTimeout(() => {
+                    showCookieConsent();
+                }, 1000);
+            } else {
+                hideCookieConsent();
+                console.log('Cookie consent already recorded:', consent.accepted ? 'accepted' : 'rejected');
+            }
+        }
+
+        // ============================================================
+        // Legal Modals
+        // ============================================================
+        let currentLegalModal = null;
+
+        function openLegalModal(type) {
+            const modalId = type + '-modal';
+            const modal = document.getElementById(modalId);
+            
+            if (modal) {
+                currentLegalModal = modal;
+                modal.classList.add('active');
+                modal.setAttribute('aria-hidden', 'false');
+                document.body.style.overflow = 'hidden';
+                
+                // Hide cookie consent if open
+                hideCookieConsent();
+                
+                // Focus close button
+                setTimeout(() => {
+                    modal.querySelector('.modal-close').focus();
+                }, 300);
+            }
+        }
+
+        function closeLegalModal() {
+            if (currentLegalModal) {
+                currentLegalModal.classList.remove('active');
+                currentLegalModal.setAttribute('aria-hidden', 'true');
+                currentLegalModal = null;
+                document.body.style.overflow = '';
+            }
+        }
+
+        // Close legal modal on overlay click
+        document.querySelectorAll('.legal-modal-overlay').forEach(overlay => {
+            overlay.addEventListener('click', (e) => {
+                if (e.target.classList.contains('legal-modal-overlay')) {
+                    closeLegalModal();
+                }
+            });
+        });
+
+        // ============================================================
+        // Mobile Menu
+        // ============================================================
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenuOverlay = document.getElementById('mobileMenuOverlay');
+        let isMobileMenuOpen = false;
+
+        function toggleMobileMenu() {
+            isMobileMenuOpen = !isMobileMenuOpen;
+            mobileMenuBtn.classList.toggle('active', isMobileMenuOpen);
+            mobileMenuOverlay.classList.toggle('active', isMobileMenuOpen);
+            document.body.style.overflow = isMobileMenuOpen ? 'hidden' : '';
+            
+            if (isMobileMenuOpen) {
+                mobileMenuOverlay.style.display = 'block';
+                setTimeout(() => {
+                    mobileMenuOverlay.classList.add('active');
+                }, 10);
+            } else {
+                mobileMenuOverlay.classList.remove('active');
+                setTimeout(() => {
+                    mobileMenuOverlay.style.display = 'none';
+                }, 400);
+            }
+        }
+
+        function closeMobileMenu() {
+            if (isMobileMenuOpen) {
+                isMobileMenuOpen = false;
+                mobileMenuBtn.classList.remove('active');
+                mobileMenuOverlay.classList.remove('active');
+                document.body.style.overflow = '';
+                setTimeout(() => {
+                    mobileMenuOverlay.style.display = 'none';
+                }, 400);
+            }
+        }
+
+        mobileMenuBtn.addEventListener('click', toggleMobileMenu);
+
+        // Close menu on link click
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', closeMobileMenu);
+        });
+
+        // Close menu on overlay click
+        mobileMenuOverlay.addEventListener('click', (e) => {
+            if (e.target === mobileMenuOverlay) {
+                closeMobileMenu();
+            }
+        });
+
+        // Close menu on resize to desktop
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768 && isMobileMenuOpen) {
+                closeMobileMenu();
+            }
+        });
+
+        // Initialize cookie consent on page load
+        document.addEventListener('DOMContentLoaded', initCookieConsent);
+
+        // ============================================================
+        // Video Player
+        // ============================================================
+        function playVideo() {
+            const video = document.getElementById('companyVideo');
+            const overlay = document.getElementById('videoOverlay');
+            
+            if (video) {
+                video.play();
+                if (overlay) {
+                    overlay.style.opacity = '0';
+                    setTimeout(() => {
+                        overlay.style.display = 'none';
+                    }, 300);
                 }
             }
         }
+
+        // Hide overlay when video is playing
+        const videoElement = document.getElementById('companyVideo');
+        if (videoElement) {
+            videoElement.addEventListener('play', () => {
+                const overlay = document.getElementById('videoOverlay');
+                if (overlay) {
+                    overlay.style.opacity = '0';
+                }
+            });
+            
+            videoElement.addEventListener('pause', () => {
+                const overlay = document.getElementById('videoOverlay');
+                if (overlay) {
+                    overlay.style.display = 'flex';
+                    setTimeout(() => {
+                        overlay.style.opacity = '1';
+                    }, 10);
+                }
+            });
+            
+            videoElement.addEventListener('ended', () => {
+                const overlay = document.getElementById('videoOverlay');
+                if (overlay) {
+                    overlay.style.display = 'flex';
+                    setTimeout(() => {
+                        overlay.style.opacity = '1';
+                    }, 10);
+                }
+            });
+        }
+
+        // ============================================================
+        // Geolocation (GDPR Compliant)
+        // ============================================================
+        function getLocation() {
+            const locationBtn = document.querySelector('.location-btn span');
+            const originalText = locationBtn ? locationBtn.textContent : '';
+            
+            if (!navigator.geolocation) {
+                showToast('Geolocation is not supported by your browser', 'error');
+                return;
+            }
+            
+            // Check cookie consent for analytics
+            const consent = checkCookieConsent();
+            if (!consent) {
+                showToast('Please accept cookies to use geolocation', 'warning');
+                return;
+            }
+            
+            if (locationBtn) locationBtn.textContent = 'Locating...';
+            
+            navigator.geolocation.getCurrentPosition(
+                (position) => {
+                    const lat = position.coords.latitude;
+                    const lng = position.coords.longitude;
+                    
+                    // Open Google Maps with directions
+                    const mapsUrl = `https://www.google.com/maps/dir/?api=1&origin=${lat},${lng}&destination=28.4812,-16.3169&destination_place_id=ChIJAwgB9KWsYg0R0V6gRnN4CyY`;
+                    window.open(mapsUrl, '_blank');
+                    
+                    if (locationBtn) locationBtn.textContent = originalText;
+                    showToast('Opening directions...', 'success');
+                },
+                (error) => {
+                    let errorMessage = 'Unable to get location';
+                    
+                    switch(error.code) {
+                        case error.PERMISSION_DENIED:
+                            errorMessage = 'Location access denied';
+                            break;
+                        case error.POSITION_UNAVAILABLE:
+                            errorMessage = 'Location unavailable';
+                            break;
+                        case error.TIMEOUT:
+                            errorMessage = 'Location request timed out';
+                            break;
+                    }
+                    
+                    if (locationBtn) locationBtn.textContent = originalText;
+                    showToast(errorMessage, 'error');
+                },
+                {
+                    enableHighAccuracy: true,
+                    timeout: 10000,
+                    maximumAge: 300000 // Cache for 5 minutes
+                }
+            );
+        }
+
+        // ============================================================
+        // Toast Notification (Simple)
+        // ============================================================
+        function showToast(message, type = 'success') {
+            // Remove existing toast
+            const existingToast = document.querySelector('.toast-notification');
+            if (existingToast) existingToast.remove();
+            
+            const toast = document.createElement('div');
+            toast.className = `toast-notification toast-${type}`;
+            toast.innerHTML = `
+                <span>${message}</span>
+            `;
+            
+            // Style injection
+            if (!document.getElementById('toast-styles')) {
+                const styles = document.createElement('style');
+                styles.id = 'toast-styles';
+                styles.textContent = `
+                    .toast-notification {
+                        position: fixed;
+                        bottom: 100px;
+                        left: 50%;
+                        transform: translateX(-50%);
+                        padding: 1rem 2rem;
+                        background: var(--slate-800);
+                        border-radius: 12px;
+                        color: white;
+                        font-size: 0.9rem;
+                        z-index: 5000;
+                        animation: toastIn 0.3s ease;
+                        box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+                    }
+                    .toast-success { border-left: 4px solid var(--cyan-glow); }
+                    .toast-error { border-left: 4px solid #ef4444; }
+                    .toast-warning { border-left: 4px solid #eab308; }
+                    @keyframes toastIn {
+                        from { opacity: 0; transform: translateX(-50%) translateY(20px); }
+                        to { opacity: 1; transform: translateX(-50%) translateY(0); }
+                    }
+                `;
+                document.head.appendChild(styles);
+            }
+            
+            document.body.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.animation = 'toastIn 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
     </script>
 </body>
-
 </html>
